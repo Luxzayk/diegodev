@@ -1,0 +1,88 @@
+// Breakpoints: 640, 960 y 1200. Las custom properties no valen dentro de @media.
+$breakpoint-sm: 640px;
+$breakpoint-md: 960px;
+$breakpoint-lg: 1200px;
+
+@mixin theme-dark {
+  color-scheme: dark;
+
+  --bg: #111111;
+  --surface: #1a1a19;
+  --ink: #f3eee3;
+  --ink-muted: #a8a294;
+  --line: #2b2a27;
+  --accent: #d9541e;
+  --accent-strong: #f07a4b;
+  --accent-ink: #111111;
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+:root {
+  color-scheme: light;
+
+  // Color. --accent no vale para texto pequeño sobre --bg ni como fondo de botón
+  // con texto blanco: el contraste queda por debajo de AA. Ahí se usa --accent-strong.
+  --bg: #f3eee3;
+  --surface: #faf7f0;
+  --ink: #111111;
+  --ink-muted: #5b564b;
+  --line: #ddd6c6;
+  --accent: #d9541e;
+  --accent-strong: #b8430f;
+  --accent-ink: #ffffff;
+  --border: 1px solid var(--line);
+  --shadow-float: 0 8px 24px rgb(17 17 17 / 6%);
+
+  // Tipografía. Escala sobre 16px: 0.875 / 1 / 1.125 / 1.375 / 1.75 / 2.5 / display.
+  --font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.375rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.5rem;
+  --font-size-display: clamp(2.75rem, 6vw, 4.5rem);
+
+  --leading-body: 1.65;
+  --leading-heading: 1.2;
+  --leading-display: 1.1;
+  --tracking-tight: -0.02em;
+  --measure: 65ch;
+
+  // Espaciado: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --section-padding: clamp(4rem, 10vw, 8rem);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  --container-max: 1120px;
+  --container-padding: clamp(1rem, 4vw, 2rem);
+
+  --duration: 200ms;
+  --ease-out: ease-out;
+}
+
+// Primera visita: sigue al sistema hasta que exista data-theme="light" o "dark".
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include theme-dark;
+  }
+}
+
+[data-theme='dark'] {
+  @include theme-dark;
+}
