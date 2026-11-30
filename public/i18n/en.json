@@ -12,13 +12,14 @@
     "navLabel": "Sections",
     "about": "About",
     "projects": "Projects",
-    "skills": "Tools",
+    "skills": "Skills",
     "experience": "Experience",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "switchToEnglish": "English",
-    "switchToSpanish": "Español",
+    "language": "Language",
+    "langEs": "Es",
+    "langEn": "En",
     "themeToDark": "Dark theme",
     "themeToLight": "Light theme"
   },
@@ -41,7 +42,7 @@
     "missing": "That project is not published."
   },
   "skills": {
-    "title": "Tools",
+    "title": "Skills",
     "summary": "Angular, TypeScript, and whatever each project needs."
   },
   "experience": {

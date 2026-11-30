@@ -20,12 +20,24 @@
     </nav>
 
     <div class="header__tools">
-      <button type="button" class="header__tool" (click)="language.toggle()">
-        {{
-          (language.lang() === 'es' ? 'header.switchToEnglish' : 'header.switchToSpanish')
-            | transloco
-        }}
-      </button>
+      <div class="header__langs" role="group" [attr.aria-label]="'header.language' | transloco">
+        <button
+          type="button"
+          class="header__lang"
+          [attr.aria-pressed]="language.lang() === 'es'"
+          (click)="language.set('es')"
+        >
+          {{ 'header.langEs' | transloco }}
+        </button>
+        <button
+          type="button"
+          class="header__lang"
+          [attr.aria-pressed]="language.lang() === 'en'"
+          (click)="language.set('en')"
+        >
+          {{ 'header.langEn' | transloco }}
+        </button>
+      </div>
       <button type="button" class="header__tool" (click)="theme.toggle()">
         {{ (theme.theme() === 'dark' ? 'header.themeToLight' : 'header.themeToDark') | transloco }}
       </button>

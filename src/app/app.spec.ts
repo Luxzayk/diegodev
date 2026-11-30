@@ -15,13 +15,13 @@ class TestLoader implements TranslocoLoader {
         navLabel: 'Secciones',
         about: 'Sobre mí',
         projects: 'Proyectos',
-        skills: 'Herramientas',
-        experience: 'Experiencia',
+        skills: 'Habilidades',
         contact: 'Contacto',
         openMenu: 'Abrir menú',
         closeMenu: 'Cerrar menú',
-        switchToEnglish: 'English',
-        switchToSpanish: 'Español',
+        language: 'Idioma',
+        langEs: 'Es',
+        langEn: 'En',
         themeToDark: 'Tema oscuro',
         themeToLight: 'Tema claro',
       },
@@ -63,5 +63,10 @@ describe('App', () => {
     expect(compiled.querySelector('.skip-link')?.textContent).toContain('Saltar al contenido');
     expect(compiled.querySelector('app-header')).toBeTruthy();
     expect(compiled.querySelector('app-footer')).toBeTruthy();
+    const labels = [...compiled.querySelectorAll('.header__link')].map((link) =>
+      link.textContent?.trim(),
+    );
+    expect(labels).toEqual(['Proyectos', 'Sobre mí', 'Habilidades', 'Contacto']);
+    expect(compiled.querySelector('.header__langs')?.getAttribute('aria-label')).toBe('Idioma');
   });
 });

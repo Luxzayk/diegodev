@@ -19,10 +19,9 @@ export class Header {
   protected readonly theme = inject(ThemeService);
   protected readonly menuOpen = signal(false);
   protected readonly links = [
-    { id: 'about', key: 'header.about' },
     { id: 'projects', key: 'header.projects' },
+    { id: 'about', key: 'header.about' },
     { id: 'skills', key: 'header.skills' },
-    { id: 'experience', key: 'header.experience' },
     { id: 'contact', key: 'header.contact' },
   ] as const;
 

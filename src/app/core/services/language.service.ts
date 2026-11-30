@@ -50,6 +50,9 @@ export class LanguageService {
   }
 
   set(lang: AppLang): void {
+    if (lang === this.lang()) {
+      return;
+    }
     void this.apply(lang, true);
   }
 

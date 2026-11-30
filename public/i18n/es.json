@@ -12,13 +12,14 @@
     "navLabel": "Secciones",
     "about": "Sobre mí",
     "projects": "Proyectos",
-    "skills": "Herramientas",
+    "skills": "Habilidades",
     "experience": "Experiencia",
     "contact": "Contacto",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "switchToEnglish": "English",
-    "switchToSpanish": "Español",
+    "language": "Idioma",
+    "langEs": "Es",
+    "langEn": "En",
     "themeToDark": "Tema oscuro",
     "themeToLight": "Tema claro"
   },
@@ -41,7 +42,7 @@
     "missing": "Ese proyecto no está publicado."
   },
   "skills": {
-    "title": "Herramientas",
+    "title": "Habilidades",
     "summary": "Angular, TypeScript y lo que cada proyecto necesite."
   },
   "experience": {
