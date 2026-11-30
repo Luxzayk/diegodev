@@ -1,9 +1,9 @@
 <section class="section" id="experience" aria-labelledby="experience-title">
   <div class="container">
-    <h2 id="experience-title" class="section__title">{{ 'experience.title' | transloco }}</h2>
+    <h2 id="experience-title" class="section__title" appReveal>{{ 'experience.title' | transloco }}</h2>
     <ul class="experience">
-      @for (entry of entries; track entry.id) {
-        <li class="experience__item">
+      @for (entry of entries; track entry.id; let index = $index) {
+        <li class="experience__item" appReveal [delay]="(index + 1) * 80">
           <h3 class="experience__name">{{ 'experience.' + entry.id + '.title' | transloco }}</h3>
           <p class="experience__meta">{{ 'experience.' + entry.id + '.meta' | transloco }}</p>
           <p>{{ 'experience.' + entry.id + '.detail' | transloco }}</p>

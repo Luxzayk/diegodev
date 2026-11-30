@@ -27,6 +27,7 @@
     "themeToLight": "Tema claro"
   },
   "hero": {
+    "available": "Disponible para prácticas",
     "title": "Diego, desarrollador full stack.",
     "support": "Diseño y construyo aplicaciones web, de la interfaz a la API.",
     "projects": "Ver proyectos",

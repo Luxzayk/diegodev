@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { PROJECTS, Project, ProjectImage } from '../../core/data/projects.data';
 import { LanguageService } from '../../core/services/language.service';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-projects',
-  imports: [NgOptimizedImage, RouterLink, TranslocoPipe],
+  imports: [NgOptimizedImage, RevealDirective, RouterLink, TranslocoPipe],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

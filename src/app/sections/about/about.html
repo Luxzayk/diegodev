@@ -1,7 +1,7 @@
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container about__layout">
     @if (!photoMissing()) {
-      <figure class="about__photo">
+      <figure class="about__photo" appReveal>
         <img
           ngSrc="/images/diego.webp"
           width="480"
@@ -12,7 +12,7 @@
         />
       </figure>
     }
-    <div class="about__copy">
+    <div class="about__copy" appReveal [delay]="80">
       <h2 id="about-title" class="section__title">{{ 'about.title' | transloco }}</h2>
       <p>{{ 'about.paragraph1' | transloco }}</p>
       <p>{{ 'about.paragraph2' | transloco }}</p>

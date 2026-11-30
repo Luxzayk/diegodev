@@ -27,6 +27,7 @@
     "themeToLight": "Light theme"
   },
   "hero": {
+    "available": "Available for internships",
     "title": "Diego, full stack developer.",
     "support": "I design and build web applications, from the interface to the API.",
     "projects": "View projects",

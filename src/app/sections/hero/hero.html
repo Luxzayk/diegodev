@@ -1,14 +1,31 @@
 <section class="hero" id="hero" aria-labelledby="hero-title">
-  <div class="container">
-    <h1 id="hero-title" class="hero__title">{{ 'hero.title' | transloco }}</h1>
-    <p class="hero__support">{{ 'hero.support' | transloco }}</p>
-    <div class="hero__actions">
-      <a class="button button--primary" routerLink="/" fragment="projects">
-        {{ 'hero.projects' | transloco }}
-      </a>
-      <a class="button button--secondary" routerLink="/" fragment="contact">
-        {{ 'hero.contact' | transloco }}
-      </a>
+  <div class="hero__glow" aria-hidden="true">
+    <div #spot class="hero__spot"></div>
+  </div>
+  <div class="container hero__layout">
+    <div class="hero__copy">
+      <p class="hero__status" appReveal>
+        <span class="hero__dot" aria-hidden="true"></span>
+        {{ 'hero.available' | transloco }}
+      </p>
+      <h1 id="hero-title" class="hero__title" appReveal [delay]="80">{{ 'hero.title' | transloco }}</h1>
+      <p class="hero__support" appReveal [delay]="160">{{ 'hero.support' | transloco }}</p>
+      <div class="hero__actions" appReveal [delay]="240">
+        <a class="button button--primary" routerLink="/" fragment="projects">
+          {{ 'hero.projects' | transloco }}
+        </a>
+        <a class="button button--secondary" routerLink="/" fragment="contact">
+          {{ 'hero.contact' | transloco }}
+        </a>
+      </div>
+    </div>
+    <div class="hero__stack" appReveal [delay]="160">
+      @for (card of cards; track card.slug) {
+        <a class="hero__card" [routerLink]="['/projects', card.slug]">
+          <span class="hero__shot" aria-hidden="true"></span>
+          <span class="hero__name">{{ card.title }}</span>
+        </a>
+      }
     </div>
   </div>
 </section>

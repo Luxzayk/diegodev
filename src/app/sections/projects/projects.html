@@ -1,14 +1,14 @@
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="container">
-    <h2 id="projects-title" class="section__title">{{ 'projects.title' | transloco }}</h2>
+    <h2 id="projects-title" class="section__title" appReveal>{{ 'projects.title' | transloco }}</h2>
 
     @if (featured.length === 0 && rest.length === 0) {
-      <p class="section__summary">{{ 'projects.empty' | transloco }}</p>
+      <p class="section__summary" appReveal [delay]="80">{{ 'projects.empty' | transloco }}</p>
     } @else {
       @if (featured.length > 0) {
         <ul class="projects__featured">
-          @for (project of featured; track project.slug; let first = $first; let odd = $odd) {
-            <li class="feature" [class.feature--lead]="first" [class.feature--flip]="odd">
+          @for (project of featured; track project.slug; let first = $first; let odd = $odd; let index = $index) {
+            <li class="feature" [class.feature--lead]="first" [class.feature--flip]="odd" appReveal [delay]="(index + 1) * 80">
               @if (cover(project); as image) {
                 <a class="feature__media" [routerLink]="['/projects', project.slug]">
                   <img
@@ -44,8 +44,8 @@
 
       @if (rest.length > 0) {
         <ul class="projects__rest">
-          @for (project of rest; track project.slug) {
-            <li class="rest">
+          @for (project of rest; track project.slug; let index = $index) {
+            <li class="rest" appReveal [delay]="(index + 1) * 80">
               @if (cover(project); as image) {
                 <a class="rest__media" [routerLink]="['/projects', project.slug]">
                   <img
