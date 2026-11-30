@@ -7,25 +7,31 @@
     } @else {
       @if (featured.length > 0) {
         <ul class="projects__featured">
-          @for (project of featured; track project.slug; let first = $first; let odd = $odd; let index = $index) {
-            <li class="feature" [class.feature--lead]="first" [class.feature--flip]="odd" appReveal [delay]="(index + 1) * 80">
-              @if (cover(project); as image) {
-                <a class="feature__media" [routerLink]="['/projects', project.slug]">
-                  <img
-                    [ngSrc]="image.src"
-                    [width]="image.width"
-                    [height]="image.height"
-                    sizes="(min-width: 960px) 640px, 100vw"
-                    [alt]="image.alt[language.lang()]"
-                    (error)="hideImage(image.src)"
-                  />
-                </a>
-              }
-              <div class="feature__body">
-                <h3 class="feature__title">
+          @for (project of featured; track project.slug; let odd = $odd; let index = $index) {
+            <li class="project" [class.project--flip]="odd" appReveal [delay]="(index + 1) * 80">
+              <a class="project__frame" [routerLink]="['/projects', project.slug]" [attr.aria-label]="project.title">
+                <span class="project__chrome" aria-hidden="true">
+                  <span class="project__dot"></span>
+                  <span class="project__dot"></span>
+                  <span class="project__dot"></span>
+                </span>
+                <span class="project__shot">
+                  @if (cover(project); as image) {
+                    <img
+                      [ngSrc]="image.src"
+                      fill
+                      sizes="(min-width: 960px) 50vw, 100vw"
+                      [alt]="image.alt[language.lang()]"
+                      (error)="hideImage(image.src)"
+                    />
+                  }
+                </span>
+              </a>
+              <div class="project__body">
+                <h3 class="project__title">
                   <a [routerLink]="['/projects', project.slug]">{{ project.title }}</a>
                 </h3>
-                <p class="feature__summary">{{ project.summary[language.lang()] }}</p>
+                <p class="project__summary">{{ project.summary[language.lang()] }}</p>
                 @if (project.stack.length > 0) {
                   <ul class="tags">
                     @for (tool of project.stack; track tool) {
@@ -33,9 +39,30 @@
                     }
                   </ul>
                 }
-                <a class="feature__more" [routerLink]="['/projects', project.slug]">
-                  {{ 'projects.view' | transloco }}
-                </a>
+                <div class="project__links">
+                  <a class="project__link" [routerLink]="['/projects', project.slug]">
+                    <span class="project__link-label">{{ 'projects.view' | transloco }}</span>
+                    <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" />
+                    </svg>
+                  </a>
+                  @if (project.demoUrl) {
+                    <a class="project__link" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
+                      <span class="project__link-label">{{ 'projects.demo' | transloco }}</span>
+                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" />
+                      </svg>
+                    </a>
+                  }
+                  @if (project.repoUrl) {
+                    <a class="project__link" [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
+                      <span class="project__link-label">{{ 'projects.code' | transloco }}</span>
+                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" />
+                      </svg>
+                    </a>
+                  }
+                </div>
               </div>
             </li>
           }
@@ -45,24 +72,30 @@
       @if (rest.length > 0) {
         <ul class="projects__rest">
           @for (project of rest; track project.slug; let index = $index) {
-            <li class="rest" appReveal [delay]="(index + 1) * 80">
-              @if (cover(project); as image) {
-                <a class="rest__media" [routerLink]="['/projects', project.slug]">
-                  <img
-                    [ngSrc]="image.src"
-                    [width]="image.width"
-                    [height]="image.height"
-                    sizes="16rem"
-                    [alt]="image.alt[language.lang()]"
-                    (error)="hideImage(image.src)"
-                  />
-                </a>
-              }
-              <div>
-                <h3 class="rest__title">
+            <li class="project" appReveal [delay]="(index + 1) * 80">
+              <a class="project__frame" [routerLink]="['/projects', project.slug]" [attr.aria-label]="project.title">
+                <span class="project__chrome" aria-hidden="true">
+                  <span class="project__dot"></span>
+                  <span class="project__dot"></span>
+                  <span class="project__dot"></span>
+                </span>
+                <span class="project__shot">
+                  @if (cover(project); as image) {
+                    <img
+                      [ngSrc]="image.src"
+                      fill
+                      sizes="(min-width: 960px) 40vw, 100vw"
+                      [alt]="image.alt[language.lang()]"
+                      (error)="hideImage(image.src)"
+                    />
+                  }
+                </span>
+              </a>
+              <div class="project__body">
+                <h3 class="project__title">
                   <a [routerLink]="['/projects', project.slug]">{{ project.title }}</a>
                 </h3>
-                <p class="rest__summary">{{ project.summary[language.lang()] }}</p>
+                <p class="project__summary">{{ project.summary[language.lang()] }}</p>
                 @if (project.stack.length > 0) {
                   <ul class="tags">
                     @for (tool of project.stack; track tool) {
@@ -70,6 +103,30 @@
                     }
                   </ul>
                 }
+                <div class="project__links">
+                  <a class="project__link" [routerLink]="['/projects', project.slug]">
+                    <span class="project__link-label">{{ 'projects.view' | transloco }}</span>
+                    <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" />
+                    </svg>
+                  </a>
+                  @if (project.demoUrl) {
+                    <a class="project__link" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
+                      <span class="project__link-label">{{ 'projects.demo' | transloco }}</span>
+                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" />
+                      </svg>
+                    </a>
+                  }
+                  @if (project.repoUrl) {
+                    <a class="project__link" [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
+                      <span class="project__link-label">{{ 'projects.code' | transloco }}</span>
+                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" />
+                      </svg>
+                    </a>
+                  }
+                </div>
               </div>
             </li>
           }

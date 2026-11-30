@@ -4,14 +4,17 @@
     <ul class="experience">
       @for (entry of entries; track entry.id; let index = $index) {
         <li class="experience__item" appReveal [delay]="(index + 1) * 80">
-          <h3 class="experience__name">{{ 'experience.' + entry.id + '.title' | transloco }}</h3>
-          <p class="experience__meta">{{ 'experience.' + entry.id + '.meta' | transloco }}</p>
-          <p>{{ 'experience.' + entry.id + '.detail' | transloco }}</p>
-          @if (entry.project) {
-            <a class="experience__link" [routerLink]="['/projects', entry.project]">
-              {{ 'projects.view' | transloco }}
-            </a>
-          }
+          <p class="experience__year" aria-hidden="true">{{ entry.year }}</p>
+          <div>
+            <h3 class="experience__name">{{ 'experience.' + entry.id + '.title' | transloco }}</h3>
+            <p class="experience__meta">{{ 'experience.' + entry.id + '.meta' | transloco }}</p>
+            <p>{{ 'experience.' + entry.id + '.detail' | transloco }}</p>
+            @if (entry.project) {
+              <a class="experience__link" [routerLink]="['/projects', entry.project]">
+                {{ 'projects.view' | transloco }}
+              </a>
+            }
+          </div>
         </li>
       }
     </ul>

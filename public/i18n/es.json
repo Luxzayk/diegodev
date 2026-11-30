@@ -33,11 +33,19 @@
     "projects": "Ver proyectos",
     "contact": "Contactar"
   },
+  "marquee": {
+    "label": "Tecnologías"
+  },
   "about": {
     "title": "Sobre mí",
     "photoAlt": "Retrato de Diego.",
     "paragraph1": "Me ocupo del producto completo: la interfaz, la lógica y el despliegue.",
-    "paragraph2": "Cada proyecto de esta página explica qué problema resuelve y con qué está hecho."
+    "paragraph2": "Cada proyecto de esta página explica qué problema resuelve y con qué está hecho.",
+    "stats": {
+      "projects": "proyectos",
+      "technologies": "tecnologías",
+      "since": "inicio de carrera"
+    }
   },
   "projects": {
     "title": "Proyectos",

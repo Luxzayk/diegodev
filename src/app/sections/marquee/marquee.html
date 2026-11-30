@@ -1,0 +1,14 @@
+<section class="marquee" aria-label="{{ 'marquee.label' | transloco }}">
+  <div class="marquee__track">
+    <ul class="marquee__group">
+      @for (item of technologies; track item) {
+        <li class="marquee__item">{{ item }}</li>
+      }
+    </ul>
+    <ul class="marquee__group" aria-hidden="true">
+      @for (item of technologies; track item) {
+        <li class="marquee__item">{{ item }}</li>
+      }
+    </ul>
+  </div>
+</section>

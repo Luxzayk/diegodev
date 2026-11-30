@@ -1,3 +1,4 @@
+<div class="header__progress" #progress aria-hidden="true"></div>
 <header class="header">
   <div class="container header__bar">
     <a class="header__name" routerLink="/" (click)="closeMenu()">{{ 'header.name' | transloco }}</a>
@@ -11,7 +12,14 @@
       <ul class="header__list">
         @for (link of links; track link.id) {
           <li>
-            <a class="header__link" [routerLink]="['/']" [fragment]="link.id" (click)="closeMenu()">
+            <a
+              class="header__link"
+              [class.is-active]="currentState(link.id)"
+              [attr.aria-current]="currentState(link.id)"
+              [routerLink]="['/']"
+              [fragment]="link.id"
+              (click)="closeMenu()"
+            >
               {{ link.key | transloco }}
             </a>
           </li>

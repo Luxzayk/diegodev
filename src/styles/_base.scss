@@ -11,6 +11,7 @@
 html {
   height: 100%;
   background: var(--bg);
+  scroll-padding-top: var(--space-8);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

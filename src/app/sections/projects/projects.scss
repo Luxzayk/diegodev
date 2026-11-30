@@ -11,112 +11,144 @@
   list-style: none;
 }
 
-.feature {
-  display: grid;
-  gap: var(--space-5);
-  padding-block: var(--space-7);
+.projects__rest {
+  margin-top: var(--space-7);
+}
+
+.project + .project {
+  margin-top: var(--space-7);
+  padding-top: var(--space-7);
   border-top: var(--border);
 }
 
-.feature--lead {
-  padding-top: 0;
-  border-top: 0;
+.project {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
 }
 
-.feature__media {
+.project__frame,
+.project__body {
+  min-width: 0;
+}
+
+.project__frame {
   display: block;
   overflow: hidden;
   border: var(--border);
   border-radius: var(--radius-md);
+  background: var(--surface);
   text-decoration: none;
 }
 
-.feature__media img,
-.rest__media img {
+.project__chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--space-6);
+  padding-inline: var(--space-4);
+  border-bottom: var(--border);
+  background: var(--surface);
+}
+
+.project__dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.project__shot {
+  position: relative;
   display: block;
-  width: 100%;
-  height: auto;
   aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line) 40%, var(--surface));
+}
+
+.project__shot img {
   object-fit: cover;
   transition: transform var(--duration) var(--ease-out);
 }
 
-.feature__media:hover img,
-.rest__media:hover img {
-  transform: translateY(calc(var(--space-1) * -1));
+.project:hover .project__shot img,
+.project:focus-within .project__shot img {
+  transform: scale(1.04);
 }
 
-.feature__title {
-  font-size: var(--font-size-xl);
-}
-
-.feature--lead .feature__title {
-  font-size: var(--font-size-2xl);
-}
-
-.feature__title a,
-.feature__title a:visited,
-.rest__title a,
-.rest__title a:visited {
+.project__title a,
+.project__title a:visited {
   color: var(--ink);
   text-decoration: none;
 }
 
-.feature__title a:hover,
-.rest__title a:hover {
+.project__title a:hover,
+.project__title a:focus-visible {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-.feature__summary,
-.rest__summary {
+.project__summary {
   margin-top: var(--space-3);
   color: var(--ink-muted);
 }
 
-.feature__more {
-  display: inline-block;
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
   margin-top: var(--space-4);
 }
 
-.projects__rest {
-  margin-top: var(--space-4);
-}
-
-.rest {
-  display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-5);
-  border-top: var(--border);
-}
-
-.rest__media {
-  display: block;
-  max-width: 16rem;
-  overflow: hidden;
-  border: var(--border);
-  border-radius: var(--radius-md);
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   text-decoration: none;
 }
 
-.rest__title {
+.project__link-label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project__link:hover .project__link-label,
+.project__link:focus-visible .project__link-label {
+  text-decoration-thickness: 2px;
+}
+
+.project__arrow {
+  width: var(--space-4);
+  height: var(--space-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.project__link:hover .project__arrow,
+.project__link:focus-visible .project__arrow {
+  transform: translateX(var(--space-1));
+}
+
+.projects__rest .project__title {
   font-size: var(--font-size-lg);
 }
 
 @media (min-width: bp.$breakpoint-md) {
-  .feature:has(.feature__media) {
-    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 1fr);
-    align-items: center;
+  .projects__featured .project {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: var(--space-8);
   }
 
-  .feature--flip:has(.feature__media) .feature__media {
+  .projects__featured .project--flip .project__frame {
     order: 2;
   }
 
-  .rest:has(.rest__media) {
-    grid-template-columns: 16rem minmax(0, 1fr);
-    align-items: center;
+  .projects__rest .project {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     gap: var(--space-6);
   }
 }

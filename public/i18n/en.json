@@ -33,11 +33,19 @@
     "projects": "View projects",
     "contact": "Contact"
   },
+  "marquee": {
+    "label": "Technologies"
+  },
   "about": {
     "title": "About",
     "photoAlt": "Portrait of Diego.",
     "paragraph1": "I take care of the whole product: the interface, the logic, and deployment.",
-    "paragraph2": "Each project on this page explains the problem it solves and what it is built with."
+    "paragraph2": "Each project on this page explains the problem it solves and what it is built with.",
+    "stats": {
+      "projects": "projects",
+      "technologies": "technologies",
+      "since": "degree started"
+    }
   },
   "projects": {
     "title": "Projects",

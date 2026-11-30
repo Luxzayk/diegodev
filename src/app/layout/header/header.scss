@@ -20,20 +20,51 @@
   min-height: var(--space-8);
 }
 
+.header__progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 3;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
 .header__name {
+  position: relative;
   margin-inline-end: auto;
   color: var(--ink);
   font-weight: var(--font-weight-semibold);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
 }
 
-.header__name:hover {
-  text-decoration: underline;
+.header__name::after,
+.header__link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.05em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.header__name:hover,
+.header__name:hover:visited {
+  color: var(--accent-strong);
 }
 
 .header__name:visited {
   color: var(--ink);
+}
+
+.header__name:hover::after,
+.header__name:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .header__nav {
@@ -60,21 +91,34 @@
 }
 
 .header__link {
+  position: relative;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.header__link:hover {
-  color: var(--accent-strong);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .header__link:visited {
   color: var(--ink);
 }
 
+.header__link:hover,
 .header__link:hover:visited {
+  color: var(--accent-strong);
+}
+
+.header__link:hover::after,
+.header__link:focus-visible::after,
+.header__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.header__link.is-active,
+.header__link.is-active:visited {
+  color: var(--ink);
+  font-weight: var(--font-weight-medium);
+}
+
+.header__link.is-active:hover,
+.header__link.is-active:hover:visited {
   color: var(--accent-strong);
 }
 

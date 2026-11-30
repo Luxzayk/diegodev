@@ -12,7 +12,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 })
 export class Experience {
   protected readonly entries = [
-    { id: 'study', project: '' },
-    { id: 'omnira', project: 'omnira' },
+    { id: 'study', year: '2024', project: '' },
+    { id: 'omnira', year: '2026', project: 'omnira' },
   ] as const;
 }

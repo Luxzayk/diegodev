@@ -42,3 +42,61 @@
     transform: none;
   }
 }
+
+// Una sola animación continua en pantalla: si la marquesina se ve, el punto se queda quieto.
+:root[data-motion='marquee'] .hero__dot {
+  animation: none;
+}
+
+// Home ↔ detalle de proyecto. Solo opacity y un desplazamiento de 16px.
+@keyframes vt-leave-forward {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--space-4) * -1));
+  }
+}
+
+@keyframes vt-enter-forward {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+
+@keyframes vt-leave-back {
+  to {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+
+@keyframes vt-enter-back {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-4) * -1));
+  }
+}
+
+html.vt-forward::view-transition-old(root) {
+  animation: vt-leave-forward var(--duration) var(--ease-out) both;
+}
+
+html.vt-forward::view-transition-new(root) {
+  animation: vt-enter-forward var(--duration) var(--ease-out) both;
+}
+
+html.vt-back::view-transition-old(root) {
+  animation: vt-leave-back var(--duration) var(--ease-out) both;
+}
+
+html.vt-back::view-transition-new(root) {
+  animation: vt-enter-back var(--duration) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
