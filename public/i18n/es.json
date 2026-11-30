@@ -31,7 +31,9 @@
   },
   "about": {
     "title": "Sobre mí",
-    "summary": "Me ocupo del producto completo: interfaz, lógica y despliegue."
+    "photoAlt": "Retrato de Diego.",
+    "paragraph1": "Me ocupo del producto completo: la interfaz, la lógica y el despliegue.",
+    "paragraph2": "Cada proyecto de esta página explica qué problema resuelve y con qué está hecho."
   },
   "projects": {
     "title": "Proyectos",

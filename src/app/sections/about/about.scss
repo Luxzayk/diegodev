@@ -1,0 +1,36 @@
+@use '../../../styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.about__layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.about__photo {
+  margin: 0;
+  max-width: 16rem;
+}
+
+.about__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.about__copy p + p {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: bp.$breakpoint-md) {
+  .about__layout:has(.about__photo) {
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}

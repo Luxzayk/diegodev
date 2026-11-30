@@ -31,7 +31,9 @@
   },
   "about": {
     "title": "About",
-    "summary": "I take care of the whole product: interface, logic, and deployment."
+    "photoAlt": "Portrait of Diego.",
+    "paragraph1": "I take care of the whole product: the interface, the logic, and deployment.",
+    "paragraph2": "Each project on this page explains the problem it solves and what it is built with."
   },
   "projects": {
     "title": "Projects",
