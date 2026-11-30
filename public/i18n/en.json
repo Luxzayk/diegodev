@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "homeTitle": "Diego, full stack developer",
+    "notFoundTitle": "Page not found",
+    "projectMissing": "Project not published"
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "header": {
+    "name": "Diego",
+    "navLabel": "Sections",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Tools",
+    "experience": "Experience",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchToEnglish": "English",
+    "switchToSpanish": "Español",
+    "themeToDark": "Dark theme",
+    "themeToLight": "Light theme"
+  },
+  "hero": {
+    "title": "Diego, full stack developer.",
+    "support": "I design and build web applications, from the interface to the API.",
+    "projects": "View projects",
+    "contact": "Contact"
+  },
+  "about": {
+    "title": "About",
+    "summary": "I take care of the whole product: interface, logic, and deployment."
+  },
+  "projects": {
+    "title": "Projects",
+    "empty": "No projects published.",
+    "demo": "View demo",
+    "code": "View code",
+    "back": "Back to projects",
+    "missing": "That project is not published."
+  },
+  "skills": {
+    "title": "Tools",
+    "summary": "Angular, TypeScript, and whatever each project needs."
+  },
+  "experience": {
+    "title": "Experience",
+    "summary": "I build web applications from end to end."
+  },
+  "contact": {
+    "title": "Contact",
+    "summary": "If you have a project in mind, write to me."
+  },
+  "footer": {
+    "note": "Diego's portfolio."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That route does not exist.",
+    "home": "Back to home"
+  }
+}

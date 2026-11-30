@@ -1,1 +1,63 @@
-{}
+{
+  "meta": {
+    "homeTitle": "Diego, desarrollador full stack",
+    "notFoundTitle": "Página no encontrada",
+    "projectMissing": "Proyecto no publicado"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido"
+  },
+  "header": {
+    "name": "Diego",
+    "navLabel": "Secciones",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "skills": "Herramientas",
+    "experience": "Experiencia",
+    "contact": "Contacto",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "switchToEnglish": "English",
+    "switchToSpanish": "Español",
+    "themeToDark": "Tema oscuro",
+    "themeToLight": "Tema claro"
+  },
+  "hero": {
+    "title": "Diego, desarrollador full stack.",
+    "support": "Diseño y construyo aplicaciones web, de la interfaz a la API.",
+    "projects": "Ver proyectos",
+    "contact": "Contactar"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "summary": "Me ocupo del producto completo: interfaz, lógica y despliegue."
+  },
+  "projects": {
+    "title": "Proyectos",
+    "empty": "No hay proyectos publicados.",
+    "demo": "Ver demo",
+    "code": "Ver código",
+    "back": "Volver a proyectos",
+    "missing": "Ese proyecto no está publicado."
+  },
+  "skills": {
+    "title": "Herramientas",
+    "summary": "Angular, TypeScript y lo que cada proyecto necesite."
+  },
+  "experience": {
+    "title": "Experiencia",
+    "summary": "Desarrollo aplicaciones web de punta a punta."
+  },
+  "contact": {
+    "title": "Contacto",
+    "summary": "Si tienes un proyecto en mente, escríbeme."
+  },
+  "footer": {
+    "note": "Portfolio de Diego."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Esa ruta no existe.",
+    "home": "Volver al inicio"
+  }
+}

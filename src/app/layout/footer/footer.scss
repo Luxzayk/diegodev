@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.footer {
+  padding-block: var(--space-6);
+  border-top: var(--border);
+  color: var(--ink-muted);
+}

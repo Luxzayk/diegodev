@@ -1,24 +1,67 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideTransloco, Translation, TranslocoLoader } from '@jsverse/transloco';
+import { of } from 'rxjs';
 import { App } from './app';
+import { routes } from './app.routes';
+
+class TestLoader implements TranslocoLoader {
+  getTranslation() {
+    return of<Translation>({
+      a11y: { skip: 'Saltar al contenido' },
+      header: {
+        name: 'Diego',
+        navLabel: 'Secciones',
+        about: 'Sobre mí',
+        projects: 'Proyectos',
+        skills: 'Herramientas',
+        experience: 'Experiencia',
+        contact: 'Contacto',
+        openMenu: 'Abrir menú',
+        closeMenu: 'Cerrar menú',
+        switchToEnglish: 'English',
+        switchToSpanish: 'Español',
+        themeToDark: 'Tema oscuro',
+        themeToLight: 'Tema claro',
+      },
+      footer: { note: 'Portfolio de Diego.' },
+    });
+  }
+}
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(),
+        provideTransloco({
+          config: {
+            availableLangs: ['es', 'en'],
+            defaultLang: 'es',
+            fallbackLang: 'es',
+            reRenderOnLangChange: true,
+          },
+          loader: TestLoader,
+        }),
+      ],
+    }).compileComponents();
   });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the shell', async () => {
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, diegodev');
+    expect(compiled.querySelector('.skip-link')?.textContent).toContain('Saltar al contenido');
+    expect(compiled.querySelector('app-header')).toBeTruthy();
+    expect(compiled.querySelector('app-footer')).toBeTruthy();
   });
 });

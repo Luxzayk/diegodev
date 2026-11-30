@@ -1,0 +1,29 @@
+<article class="section" aria-labelledby="project-title">
+  <div class="container">
+    @if (project(); as item) {
+      <h1 id="project-title" class="page-title section__title">{{ titleKey() | transloco }}</h1>
+      <p class="section__summary">{{ summaryKey() | transloco }}</p>
+      @if (item.stack.length > 0) {
+        <ul class="tags">
+          @for (tool of item.stack; track tool) {
+            <li class="tag">{{ tool }}</li>
+          }
+        </ul>
+      }
+      <div class="detail__actions">
+        @if (item.demoUrl) {
+          <a class="button button--primary" [href]="item.demoUrl">{{ 'projects.demo' | transloco }}</a>
+        }
+        @if (item.codeUrl) {
+          <a class="button button--secondary" [href]="item.codeUrl">{{ 'projects.code' | transloco }}</a>
+        }
+      </div>
+    } @else {
+      <h1 id="project-title" class="page-title section__title">{{ 'projects.missing' | transloco }}</h1>
+    }
+
+    <a class="button button--secondary" routerLink="/" fragment="projects">
+      {{ 'projects.back' | transloco }}
+    </a>
+  </div>
+</article>

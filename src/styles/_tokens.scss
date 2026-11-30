@@ -1,7 +1,4 @@
-// Breakpoints: 640, 960 y 1200. Las custom properties no valen dentro de @media.
-$breakpoint-sm: 640px;
-$breakpoint-md: 960px;
-$breakpoint-lg: 1200px;
+// Breakpoints en _breakpoints.scss. Aquí solo hay custom properties.
 
 @mixin theme-dark {
   color-scheme: dark;

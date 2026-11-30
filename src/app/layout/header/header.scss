@@ -1,0 +1,120 @@
+@use '../../../styles/breakpoints' as *;
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.header {
+  background: var(--surface);
+  border-bottom: var(--border);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--space-8);
+}
+
+.header__name {
+  margin-inline-end: auto;
+  color: var(--ink);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.header__name:hover {
+  text-decoration: underline;
+}
+
+.header__name:visited {
+  color: var(--ink);
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__nav--open {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  padding: var(--space-4);
+  background: var(--surface);
+  border-bottom: var(--border);
+  box-shadow: var(--shadow-float);
+}
+
+.header__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__link {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.header__link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.header__link:visited {
+  color: var(--ink-muted);
+}
+
+.header__link:hover:visited {
+  color: var(--accent-strong);
+}
+
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.header__tool,
+.header__toggle {
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (min-width: $breakpoint-sm) {
+  .header__name {
+    margin-inline-end: 0;
+  }
+
+  .header__nav,
+  .header__nav--open {
+    display: block;
+    position: static;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .header__list {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .header__toggle {
+    display: none;
+  }
+}

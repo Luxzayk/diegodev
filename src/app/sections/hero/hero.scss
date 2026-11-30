@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.hero {
+  padding-block: var(--section-padding);
+  scroll-margin-top: var(--space-8);
+}
+
+.hero__title {
+  animation: hero-enter 400ms var(--ease-out) both;
+}
+
+.hero__support {
+  margin-top: var(--space-5);
+  color: var(--ink-muted);
+  font-size: var(--font-size-md);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hero__actions .button {
+  margin-top: var(--space-6);
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

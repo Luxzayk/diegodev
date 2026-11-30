@@ -1,0 +1,43 @@
+<header class="header">
+  <div class="container header__bar">
+    <a class="header__name" routerLink="/" (click)="closeMenu()">{{ 'header.name' | transloco }}</a>
+
+    <nav
+      id="site-nav"
+      class="header__nav"
+      [class.header__nav--open]="menuOpen()"
+      [attr.aria-label]="'header.navLabel' | transloco"
+    >
+      <ul class="header__list">
+        @for (link of links; track link.id) {
+          <li>
+            <a class="header__link" [routerLink]="['/']" [fragment]="link.id" (click)="closeMenu()">
+              {{ link.key | transloco }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="header__tools">
+      <button type="button" class="header__tool" (click)="language.toggle()">
+        {{
+          (language.lang() === 'es' ? 'header.switchToEnglish' : 'header.switchToSpanish')
+            | transloco
+        }}
+      </button>
+      <button type="button" class="header__tool" (click)="theme.toggle()">
+        {{ (theme.theme() === 'dark' ? 'header.themeToLight' : 'header.themeToDark') | transloco }}
+      </button>
+      <button
+        type="button"
+        class="header__toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="site-nav"
+        (click)="toggleMenu()"
+      >
+        {{ (menuOpen() ? 'header.closeMenu' : 'header.openMenu') | transloco }}
+      </button>
+    </div>
+  </div>
+</header>

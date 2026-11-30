@@ -1,0 +1,27 @@
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <h2 id="projects-title" class="section__title">{{ 'projects.title' | transloco }}</h2>
+
+    @if (projects.length === 0) {
+      <p class="section__summary">{{ 'projects.empty' | transloco }}</p>
+    } @else {
+      <ul class="project-list">
+        @for (project of projects; track project.slug) {
+          <li class="project-list__item">
+            <a class="project-list__link" [routerLink]="['/projects', project.slug]">
+              {{ 'projects.items.' + project.slug + '.title' | transloco }}
+            </a>
+            <p>{{ 'projects.items.' + project.slug + '.summary' | transloco }}</p>
+            @if (project.stack.length > 0) {
+              <ul class="tags">
+                @for (tool of project.stack; track tool) {
+                  <li class="tag">{{ tool }}</li>
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>
