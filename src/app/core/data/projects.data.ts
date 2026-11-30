@@ -30,35 +30,6 @@ export interface Project {
 
 export const PROJECTS: readonly Project[] = [
   {
-    slug: 'criptosuite',
-    title: 'CriptoSuite',
-    summary: {
-      es: 'TODO: resumen de CriptoSuite en una o dos líneas.',
-      en: 'TODO: CriptoSuite summary in one or two lines.',
-    },
-    description: {
-      es: {
-        problem: 'TODO: problema que resuelve CriptoSuite.',
-        solution: 'TODO: solución que aporta CriptoSuite.',
-      },
-      en: {
-        problem: 'TODO: problem CriptoSuite solves.',
-        solution: 'TODO: solution CriptoSuite provides.',
-      },
-    },
-    role: {
-      es: 'TODO: rol en CriptoSuite.',
-      en: 'TODO: role on CriptoSuite.',
-    },
-    stack: ['TODO'],
-    // TODO: capturas WebP 16:10. Ejemplo:
-    // { src: '/images/criptosuite.webp', width: 1600, height: 1000, alt: { es: '...', en: '...' } }
-    images: [],
-    // TODO: demoUrl: 'https://...',
-    // TODO: repoUrl: 'https://...',
-    featured: true,
-  },
-  {
     slug: 'omnira',
     title: 'Omnira',
     summary: {
@@ -84,9 +55,59 @@ export const PROJECTS: readonly Project[] = [
     stack: ['React', 'JavaScript', 'Spring Boot', 'Java', 'MySQL', 'Python', 'Firebase'],
     // TODO: capturas WebP 16:10. Ejemplo:
     // { src: '/images/omnira.webp', width: 1600, height: 1000, alt: { es: '...', en: '...' } }
-    images: [],
+    images: [
+      {
+        src: '/images/omnira.webp',
+        width: 1912,
+        height: 914,
+        alt: {
+          es: 'Captura de la interfaz web de Omnira.',
+          en: 'Screenshot of the Omnira web interface.',
+        },
+      },
+    ],
     // TODO: demoUrl: 'https://...',
     // TODO: repoUrl: 'https://...',
     featured: true,
   },
+  {
+    slug: 'criptosuite',
+    title: 'CriptoSuite',
+    summary: {
+      es: 'TODO: resumen de CriptoSuite en una o dos líneas.',
+      en: 'TODO: CriptoSuite summary in one or two lines.',
+    },
+    description: {
+      es: {
+        problem: 'TODO: problema que resuelve CriptoSuite.',
+        solution: 'TODO: solución que aporta CriptoSuite.',
+      },
+      en: {
+        problem: 'TODO: problem CriptoSuite solves.',
+        solution: 'TODO: solution CriptoSuite provides.',
+      },
+    },
+    role: {
+      es: 'TODO: rol en CriptoSuite.',
+      en: 'TODO: role on CriptoSuite.',
+    },
+    stack: ['TODO'],
+    // TODO: capturas WebP 16:10. Ejemplo:
+    // { src: '/images/criptosuite.webp', width: 1600, height: 1000, alt: { es: '...', en: '...' } }
+    images: [
+      {
+        src: '/images/criptosuite.webp',
+        width: 1912,
+        height: 914,
+        alt: {
+          es: 'Captura de la interfaz web de CriptoSuite.',
+          en: 'Screenshot of the CriptoSuite web interface.',
+        },
+      },
+    ],
+    // TODO: demoUrl: 'https://...',
+    // TODO: repoUrl: 'https://...',
+    featured: true,
+  },
+  
 ];
