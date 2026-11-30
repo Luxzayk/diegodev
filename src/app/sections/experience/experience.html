@@ -1,6 +1,19 @@
 <section class="section" id="experience" aria-labelledby="experience-title">
   <div class="container">
     <h2 id="experience-title" class="section__title">{{ 'experience.title' | transloco }}</h2>
-    <p class="section__summary">{{ 'experience.summary' | transloco }}</p>
+    <ul class="experience">
+      @for (entry of entries; track entry.id) {
+        <li class="experience__item">
+          <h3 class="experience__name">{{ 'experience.' + entry.id + '.title' | transloco }}</h3>
+          <p class="experience__meta">{{ 'experience.' + entry.id + '.meta' | transloco }}</p>
+          <p>{{ 'experience.' + entry.id + '.detail' | transloco }}</p>
+          @if (entry.project) {
+            <a class="experience__link" [routerLink]="['/projects', entry.project]">
+              {{ 'projects.view' | transloco }}
+            </a>
+          }
+        </li>
+      }
+    </ul>
   </div>
 </section>

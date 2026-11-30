@@ -81,8 +81,13 @@ Reglas de color:
 - **Formulario de contacto** (si se usa): etiquetas visibles (no solo placeholder), errores que expliquen qué corregir.
 
 ## Movimiento
-- Un solo momento orquestado al cargar el hero (entrada suave del titular). Nada de animar cada sección al hacer scroll.
-- Las transiciones responden a acciones del usuario (hover, foco, abrir menú, cambiar tema): 150 a 250 ms, `ease-out`.
+- El portfolio debe sentirse vivo, pero con animaciones que tengan propósito: guiar la mirada, dar feedback o mostrar jerarquía. Ninguna animación debe retrasar la lectura ni bloquear la interacción.
+- **Entrada del hero:** aparición escalonada (stagger) del titular, la frase de apoyo y los botones, 60 a 90 ms entre elementos.
+- **Scroll reveal:** los bloques de cada sección aparecen con fade + desplazamiento corto (16 a 24 px), una sola vez, usando `IntersectionObserver` en una directiva reutilizable (`appReveal`), con stagger entre elementos hermanos. Solo animar `opacity` y `transform`.
+- **Interacciones:** hover y foco en botones, enlaces, tarjetas de proyecto (zoom suave de la imagen, desplazamiento de la flecha), 150 a 250 ms, `ease-out`.
+- **Detalles de vida permitidos:** indicador de disponibilidad con punto pulsante, barra de progreso de scroll fina, enlace activo en el header según la sección visible (scrollspy), texto rotativo o efecto de escritura en el rol (con texto final accesible), marquesina lenta del stack, contadores que suben una vez, y un spotlight muy sutil en el hero que sigue el cursor (solo en dispositivos con puntero, opacidad baja).
+- **Transición entre rutas:** usar la View Transitions API de Angular (`withViewTransitions()`) para pasar de Home a la página de detalle.
+- Máximo una animación continua visible a la vez (por ejemplo, la marquesina o el punto pulsante, no varias a la vez).
 - Respetar siempre `@media (prefers-reduced-motion: reduce)` desactivando animaciones no esenciales.
 
 ## Accesibilidad (mínimo exigible)
@@ -131,5 +136,6 @@ Reglas de color:
 - Cuadrículas de tarjetas idénticas con sombra suave en todo.
 - Etiquetas en mayúsculas tracked-out sobre cada título; numeración 01/02/03 sin secuencia real.
 - Barras de porcentaje para habilidades.
-- Animaciones de entrada en cada sección y hover en cada elemento.
+- Animaciones largas, que bloqueen la lectura, que se repitan sin parar o que animen propiedades costosas (`width`, `height`, `top`, `left`).
+- Secciones que solo tienen texto: cada sección debe incluir al menos un elemento visual real (captura, foto, mockup, ilustración o dato destacado).
 - Plantillas copiadas sin personalizar.

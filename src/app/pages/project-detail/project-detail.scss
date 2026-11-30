@@ -1,3 +1,13 @@
+:host {
+  display: block;
+}
+
+.detail__heading {
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-lg);
+}
+
 .detail__actions {
   display: flex;
   flex-wrap: wrap;
@@ -6,4 +16,22 @@
 
 .detail__actions .button {
   margin-top: var(--space-6);
+}
+
+.shots {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: var(--border);
+  border-radius: var(--radius-md);
 }

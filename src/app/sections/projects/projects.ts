@@ -1,15 +1,33 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { PROJECTS } from '../../core/data/projects';
+import { PROJECTS, Project, ProjectImage } from '../../core/data/projects.data';
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [NgOptimizedImage, RouterLink, TranslocoPipe],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Projects {
-  protected readonly projects = PROJECTS;
+  protected readonly language = inject(LanguageService);
+  protected readonly featured = PROJECTS.filter((project) => project.featured);
+  protected readonly rest = PROJECTS.filter((project) => !project.featured);
+
+  private readonly hiddenImages = signal<ReadonlySet<string>>(new Set());
+
+  protected cover(project: Project): ProjectImage | null {
+    const image = project.images[0];
+    if (!image || this.hiddenImages().has(image.src)) {
+      return null;
+    }
+    return image;
+  }
+
+  protected hideImage(src: string): void {
+    this.hiddenImages.update((current) => new Set(current).add(src));
+  }
 }

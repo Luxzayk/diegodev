@@ -2,5 +2,19 @@
   <div class="container">
     <h2 id="contact-title" class="section__title">{{ 'contact.title' | transloco }}</h2>
     <p class="section__summary">{{ 'contact.summary' | transloco }}</p>
+    <ul class="contact__list">
+      <li>
+        <a [href]="'mailto:' + email">{{ email }}</a>
+      </li>
+      @if (linkedin) {
+        <li>
+          <a [href]="linkedin" target="_blank" rel="noopener noreferrer">{{ 'contact.linkedin' | transloco }}</a>
+        </li>
+      }
+      <li>
+        <a [href]="github" target="_blank" rel="noopener noreferrer">{{ 'contact.github' | transloco }}</a>
+      </li>
+    </ul>
+    <a class="button button--primary" [href]="cvHref()" download>{{ 'contact.cv' | transloco }}</a>
   </div>
 </section>

@@ -1,8 +1,11 @@
 {
   "meta": {
     "homeTitle": "Diego, full stack developer",
+    "homeDescription": "Diego designs and builds web applications, from the interface to the API.",
     "notFoundTitle": "Page not found",
-    "projectMissing": "Project not published"
+    "notFoundDescription": "That route does not exist.",
+    "projectMissing": "Project not published",
+    "projectMissingDescription": "That project is not published."
   },
   "a11y": {
     "skip": "Skip to content"
@@ -38,6 +41,12 @@
   "projects": {
     "title": "Projects",
     "empty": "No projects published.",
+    "view": "View project",
+    "problem": "Problem",
+    "solution": "Solution",
+    "stack": "Stack",
+    "role": "Role",
+    "screenshots": "Screenshots",
     "demo": "View demo",
     "code": "View code",
     "back": "Back to projects",
@@ -45,15 +54,30 @@
   },
   "skills": {
     "title": "Skills",
-    "summary": "Angular, TypeScript, and whatever each project needs."
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databases": "Databases",
+    "tools": "Tools"
   },
   "experience": {
     "title": "Experience",
-    "summary": "I build web applications from end to end."
+    "study": {
+      "title": "Computer engineering",
+      "meta": "José Faustino Sánchez Carrión National University, Huacho. 2024 — present.",
+      "detail": "Student at the Faculty of Industrial, Systems, and Computer Engineering."
+    },
+    "omnira": {
+      "title": "Omnira",
+      "meta": "Technology Innovation Workshop. 2026.",
+      "detail": "Group project so a small business can track stock without keeping inventory by hand. The architecture uses React, Spring Boot, MySQL, and Python."
+    }
   },
   "contact": {
     "title": "Contact",
-    "summary": "If you have a project in mind, write to me."
+    "summary": "If you have a project in mind, write to me.",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Download CV"
   },
   "footer": {
     "note": "Diego's portfolio."

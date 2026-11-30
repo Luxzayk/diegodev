@@ -1,8 +1,11 @@
 {
   "meta": {
     "homeTitle": "Diego, desarrollador full stack",
+    "homeDescription": "Diego diseña y construye aplicaciones web, de la interfaz a la API.",
     "notFoundTitle": "Página no encontrada",
-    "projectMissing": "Proyecto no publicado"
+    "notFoundDescription": "Esa ruta no existe.",
+    "projectMissing": "Proyecto no publicado",
+    "projectMissingDescription": "Ese proyecto no está publicado."
   },
   "a11y": {
     "skip": "Saltar al contenido"
@@ -38,6 +41,12 @@
   "projects": {
     "title": "Proyectos",
     "empty": "No hay proyectos publicados.",
+    "view": "Ver proyecto",
+    "problem": "Problema",
+    "solution": "Solución",
+    "stack": "Stack",
+    "role": "Rol",
+    "screenshots": "Capturas",
     "demo": "Ver demo",
     "code": "Ver código",
     "back": "Volver a proyectos",
@@ -45,15 +54,30 @@
   },
   "skills": {
     "title": "Habilidades",
-    "summary": "Angular, TypeScript y lo que cada proyecto necesite."
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "databases": "Bases de datos",
+    "tools": "Herramientas"
   },
   "experience": {
     "title": "Experiencia",
-    "summary": "Desarrollo aplicaciones web de punta a punta."
+    "study": {
+      "title": "Ingeniería informática",
+      "meta": "Universidad Nacional José Faustino Sánchez Carrión, Huacho. 2024 — actualidad.",
+      "detail": "Estudiante de la Facultad de Ingeniería Industrial, Sistemas e Informática."
+    },
+    "omnira": {
+      "title": "Omnira",
+      "meta": "Taller de Innovación Tecnológica. 2026.",
+      "detail": "Proyecto grupal para que una mype controle el stock sin llevar el inventario a mano. La arquitectura plantea React, Spring Boot, MySQL y Python."
+    }
   },
   "contact": {
     "title": "Contacto",
-    "summary": "Si tienes un proyecto en mente, escríbeme."
+    "summary": "Si tienes un proyecto en mente, escríbeme.",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Descargar CV"
   },
   "footer": {
     "note": "Portfolio de Diego."

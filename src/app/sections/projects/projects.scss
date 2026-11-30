@@ -1,16 +1,122 @@
-.project-list {
-  display: grid;
-  gap: var(--space-6);
-  margin: 0;
+@use '../../../styles/breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.projects__featured,
+.projects__rest {
+  margin: var(--space-6) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.project-list__link {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
+.feature {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-7);
+  border-top: var(--border);
 }
 
-.project-list__item p {
-  margin-top: var(--space-2);
+.feature--lead {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.feature__media {
+  display: block;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.feature__media img,
+.rest__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform var(--duration) var(--ease-out);
+}
+
+.feature__media:hover img,
+.rest__media:hover img {
+  transform: translateY(calc(var(--space-1) * -1));
+}
+
+.feature__title {
+  font-size: var(--font-size-xl);
+}
+
+.feature--lead .feature__title {
+  font-size: var(--font-size-2xl);
+}
+
+.feature__title a,
+.feature__title a:visited,
+.rest__title a,
+.rest__title a:visited {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.feature__title a:hover,
+.rest__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.feature__summary,
+.rest__summary {
+  margin-top: var(--space-3);
+  color: var(--ink-muted);
+}
+
+.feature__more {
+  display: inline-block;
+  margin-top: var(--space-4);
+}
+
+.projects__rest {
+  margin-top: var(--space-4);
+}
+
+.rest {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: var(--border);
+}
+
+.rest__media {
+  display: block;
+  max-width: 16rem;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.rest__title {
+  font-size: var(--font-size-lg);
+}
+
+@media (min-width: bp.$breakpoint-md) {
+  .feature:has(.feature__media) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .feature--flip:has(.feature__media) .feature__media {
+    order: 2;
+  }
+
+  .rest:has(.rest__media) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-6);
+  }
 }

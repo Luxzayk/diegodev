@@ -14,6 +14,7 @@
 
 .header__bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
   min-height: var(--space-8);
@@ -23,7 +24,8 @@
   margin-inline-end: auto;
   color: var(--ink);
   font-weight: var(--font-weight-semibold);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .header__name:hover {
@@ -58,8 +60,9 @@
 }
 
 .header__link {
-  color: var(--ink-muted);
-  text-decoration: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .header__link:hover {
@@ -68,7 +71,7 @@
 }
 
 .header__link:visited {
-  color: var(--ink-muted);
+  color: var(--ink);
 }
 
 .header__link:hover:visited {

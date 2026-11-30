@@ -1,6 +1,17 @@
 <section class="section" id="skills" aria-labelledby="skills-title">
   <div class="container">
     <h2 id="skills-title" class="section__title">{{ 'skills.title' | transloco }}</h2>
-    <p class="section__summary">{{ 'skills.summary' | transloco }}</p>
+    <ul class="skills">
+      @for (group of groups; track group.id) {
+        <li class="skills__group">
+          <h3 class="skills__name">{{ group.titleKey | transloco }}</h3>
+          <ul class="tags">
+            @for (item of group.items; track item) {
+              <li class="tag">{{ item }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
   </div>
 </section>

@@ -1,23 +1,59 @@
 <article class="section" aria-labelledby="project-title">
   <div class="container">
     @if (project(); as item) {
-      <h1 id="project-title" class="page-title section__title">{{ titleKey() | transloco }}</h1>
-      <p class="section__summary">{{ summaryKey() | transloco }}</p>
+      <h1 id="project-title" class="page-title section__title">{{ item.title }}</h1>
+      <p class="section__summary">{{ item.summary[language.lang()] }}</p>
+
+      <h2 class="detail__heading">{{ 'projects.problem' | transloco }}</h2>
+      <p>{{ item.description[language.lang()].problem }}</p>
+
+      <h2 class="detail__heading">{{ 'projects.solution' | transloco }}</h2>
+      <p>{{ item.description[language.lang()].solution }}</p>
+
       @if (item.stack.length > 0) {
+        <h2 class="detail__heading">{{ 'projects.stack' | transloco }}</h2>
         <ul class="tags">
           @for (tool of item.stack; track tool) {
             <li class="tag">{{ tool }}</li>
           }
         </ul>
       }
-      <div class="detail__actions">
-        @if (item.demoUrl) {
-          <a class="button button--primary" [href]="item.demoUrl">{{ 'projects.demo' | transloco }}</a>
-        }
-        @if (item.codeUrl) {
-          <a class="button button--secondary" [href]="item.codeUrl">{{ 'projects.code' | transloco }}</a>
-        }
-      </div>
+
+      <h2 class="detail__heading">{{ 'projects.role' | transloco }}</h2>
+      <p>{{ item.role[language.lang()] }}</p>
+
+      @if (screenshots().length > 0) {
+        <h2 class="detail__heading">{{ 'projects.screenshots' | transloco }}</h2>
+        <ul class="shots">
+          @for (image of screenshots(); track image.src) {
+            <li>
+              <img
+                [ngSrc]="image.src"
+                [width]="image.width"
+                [height]="image.height"
+                sizes="(min-width: 1120px) 1056px, 100vw"
+                [alt]="image.alt[language.lang()]"
+                (error)="hideImage(image.src)"
+              />
+            </li>
+          }
+        </ul>
+      }
+
+      @if (item.demoUrl || item.repoUrl) {
+        <div class="detail__actions">
+          @if (item.demoUrl) {
+            <a class="button button--primary" [href]="item.demoUrl" target="_blank" rel="noopener noreferrer">
+              {{ 'projects.demo' | transloco }}
+            </a>
+          }
+          @if (item.repoUrl) {
+            <a class="button button--secondary" [href]="item.repoUrl" target="_blank" rel="noopener noreferrer">
+              {{ 'projects.code' | transloco }}
+            </a>
+          }
+        </div>
+      }
     } @else {
       <h1 id="project-title" class="page-title section__title">{{ 'projects.missing' | transloco }}</h1>
     }
