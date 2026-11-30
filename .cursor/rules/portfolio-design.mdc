@@ -1,0 +1,135 @@
+---
+description: Sistema de diseño y convenciones del portfolio personal (Angular, minimalista profesional, bilingüe es/en)
+globs: src/**/*.{ts,html,scss}
+alwaysApply: true
+---
+
+# Portfolio: diseño y convenciones
+
+## Objetivo
+Portfolio personal de un desarrollador full stack. Lo ve un reclutador o cliente durante 30 segundos: debe entender quién soy, qué construyo y cómo contactarme. Los proyectos son el protagonista; el diseño se mantiene callado y deja que el contenido destaque.
+
+Dirección visual: **minimalista profesional**. Mucho espacio en blanco, jerarquía clara por tamaño y peso de la tipografía, un solo color de acento y casi nada de decoración.
+
+## Principios
+1. **Una sola cosa memorable.** La gastamos en la tipografía del hero y en las capturas de los proyectos. Todo lo demás es discreto.
+2. **La estructura transmite información.** Bordes, divisores y etiquetas solo se usan si agrupan o separan contenido real. No numerar secciones (01, 02, 03) salvo que sean una secuencia real.
+3. **Espacio antes que adornos.** Si algo se ve vacío, se arregla con mejor jerarquía y mejor copy, no con gradientes o formas decorativas.
+4. **Contenido real.** Nada de lorem ipsum ni texto genérico. Cada proyecto lleva capturas reales, problema, stack y enlaces.
+
+## Tokens (definir en `src/styles/_tokens.scss` como variables CSS)
+
+### Color (modo claro)
+| Token | Valor | Uso |
+|---|---|---|
+| `--bg` | `#F3EEE3` (Cream) | Fondo de página |
+| `--surface` | `#FAF7F0` | Tarjetas, header |
+| `--ink` | `#111111` (Ink Black) | Texto principal y títulos |
+| `--ink-muted` | `#5B564B` | Texto secundario |
+| `--line` | `#DDD6C6` | Bordes y divisores |
+| `--accent` | `#D9541E` (Burnt Orange) | Foco, elementos grandes o decorativos mínimos, detalles gráficos |
+| `--accent-strong` | `#B8430F` | Enlaces, texto de acento y fondo del botón primario (contraste AA) |
+| `--accent-ink` | `#FFFFFF` | Texto sobre `--accent-strong` |
+
+Nunca usar `--accent` (#D9541E) como color de texto pequeño sobre Cream ni como fondo de botón con texto blanco: su contraste queda por debajo de AA. Para eso se usa `--accent-strong`.
+
+### Color (modo oscuro, `[data-theme="dark"]`)
+| Token | Valor |
+|---|---|
+| `--bg` | `#111111` |
+| `--surface` | `#1A1A19` |
+| `--ink` | `#F3EEE3` |
+| `--ink-muted` | `#A8A294` |
+| `--line` | `#2B2A27` |
+| `--accent` | `#D9541E` |
+| `--accent-strong` | `#F07A4B` |
+| `--accent-ink` | `#111111` |
+
+Reglas de color:
+- Máximo un color de acento. Sin gradientes decorativos ni sombras de color.
+- Contraste mínimo WCAG AA (4.5:1 para texto normal, 3:1 para texto grande y componentes de interfaz). Verificar `--accent-strong` y `--ink-muted` sobre `--bg` en ambos temas.
+- Usar el naranja con medida: sobre Cream y Ink Black ya es muy llamativo, así que debe aparecer en pocos puntos (botón primario, enlaces, un detalle gráfico), no en todas las secciones.
+- Respetar `prefers-color-scheme` en la primera visita; luego guardar la elección en `localStorage`.
+
+### Tipografía
+- Una sola familia: **Hanken Grotesk** (Google Fonts), pesos 400, 500, 600. Con fallback `system-ui, sans-serif`.
+- Cargar con `font-display: swap` y solo los pesos usados.
+- Escala (rem, base 16 px): `0.875 / 1 / 1.125 / 1.375 / 1.75 / 2.5 / clamp(2.75rem, 6vw, 4.5rem)`.
+- Cuerpo: 1rem a 1.125rem, `line-height: 1.65`. Títulos: `line-height: 1.1` a `1.2`, `letter-spacing: -0.02em` en tamaños grandes.
+- Ancho de línea máximo del texto corrido: `65ch`.
+- Casing de oraciones en todo. **No usar** MAYÚSCULAS sostenidas en etiquetas, ni etiquetas pequeñas encima de cada título, ni resaltar una sola palabra de un titular con otro color o cursiva.
+
+### Espaciado y forma
+- Escala: `4, 8, 12, 16, 24, 32, 48, 64, 96, 128` px (`--space-1` ... `--space-10`).
+- Padding vertical entre secciones: `clamp(4rem, 10vw, 8rem)`.
+- Radios: `--radius-sm: 6px` (tags, inputs), `--radius-md: 12px` (tarjetas de proyecto, imágenes). No aplicar el mismo radio a todo.
+- Sombras: ninguna por defecto. Solo una sombra muy suave en elementos flotantes (menú móvil, dropdown). Preferir bordes de 1px con `--line`.
+
+## Layout
+- Contenedor: `max-width: 1120px`, centrado, padding lateral `clamp(1rem, 4vw, 2rem)`.
+- Alineación: contenido **alineado a la izquierda**. No centrar párrafos.
+- Hero: titular grande (nombre y rol en una frase clara), una línea de apoyo y dos acciones (*Ver proyectos*, *Contactar*). Sin imágenes de fondo ni formas decorativas.
+- Proyectos: lista o cuadrícula de 2 columnas en escritorio, 1 en móvil. Los dos proyectos destacados pueden ser más grandes que el resto. Evitar la cuadrícula de tarjetas idénticas con el mismo peso visual.
+- Header fijo y simple: nombre a la izquierda; navegación, selector de idioma y tema a la derecha. En móvil, menú colapsable accesible.
+- Breakpoints: `640px`, `960px`, `1200px`. Diseñar primero para móvil.
+
+## Componentes
+- **Botón primario:** fondo `--accent-strong`, texto `--accent-ink`, radio `--radius-sm`, altura mínima 44px. **Secundario:** borde `--line`, fondo transparente. Sin flechas decorativas (`→`) añadidas al texto.
+- **Tarjeta de proyecto:** imagen (WebP, ratio fijo 16:10, `--radius-md`), título, resumen de una o dos líneas, tags del stack, enlaces *Ver demo* y *Ver código*. Estado hover discreto (cambio de borde o ligero desplazamiento de la imagen), sin sombras pesadas.
+- **Tag de tecnología:** texto pequeño, borde `--line`, radio `--radius-sm`, sin colores por tecnología.
+- **Enlaces:** subrayado visible o cambio claro de color; nunca solo color.
+- **Formulario de contacto** (si se usa): etiquetas visibles (no solo placeholder), errores que expliquen qué corregir.
+
+## Movimiento
+- Un solo momento orquestado al cargar el hero (entrada suave del titular). Nada de animar cada sección al hacer scroll.
+- Las transiciones responden a acciones del usuario (hover, foco, abrir menú, cambiar tema): 150 a 250 ms, `ease-out`.
+- Respetar siempre `@media (prefers-reduced-motion: reduce)` desactivando animaciones no esenciales.
+
+## Accesibilidad (mínimo exigible)
+- HTML semántico: `header`, `nav`, `main`, `section` con `aria-labelledby`, `footer`.
+- Foco visible en todo elemento interactivo (`outline: 2px solid var(--accent); outline-offset: 2px`).
+- `alt` descriptivo en cada imagen; `alt=""` si es decorativa.
+- Navegable por teclado, con enlace *Saltar al contenido*.
+- Atributo `lang` del `<html>` actualizado al cambiar de idioma.
+
+## Convenciones de Angular
+- Componentes **standalone**, `ChangeDetectionStrategy.OnPush`.
+- Usar **signals** para estado local; `@if`, `@for` y `@switch` (nunca `*ngIf`/`*ngFor`).
+- `inject()` en lugar de inyección por constructor.
+- Rutas con carga diferida (`loadComponent`) para páginas de detalle.
+- Imágenes con `NgOptimizedImage` y `width`/`height` definidos.
+- Estilos por componente en SCSS, consumiendo **solo** las variables de `_tokens.scss`. No escribir colores, tamaños ni espaciados "a mano".
+- Evitar selectores anidados profundos y colisiones de especificidad; preferir clases con nombre claro (BEM ligero).
+- Sin librerías de UI pesadas. Íconos solo si hacen falta (SVG inline o un set pequeño).
+
+## Bilingüe (es/en)
+- Nada de texto fijo en las plantillas: todo pasa por claves de traducción (Transloco) en `public/i18n/es.json` y `en.json`.
+- Claves jerárquicas: `hero.title`, `projects.criptosuite.summary`, etc. Mantener ambos archivos sincronizados.
+- Idioma inicial: el del navegador (es o en); si no coincide, español. Guardar la elección en `localStorage`.
+- Los datos de proyectos con textos largos se resuelven por idioma activo, no se duplican componentes.
+- Revisar que los textos en inglés no rompan el layout (suelen ser más cortos o más largos que en español).
+
+## Copy (redacción)
+- Frases cortas, voz activa, sin relleno ni autopromoción vacía ("apasionado por la tecnología", "soy un desarrollador dedicado").
+- Describir lo que hace cada proyecto y el problema que resuelve, en lenguaje claro. Mencionar el rol y el stack con precisión.
+- Botones con verbos concretos: *Ver proyecto*, *Descargar CV*, *Enviar mensaje*.
+
+## Rendimiento y SEO
+- Imágenes en WebP, con tamaños responsivos y `loading="lazy"` fuera del primer viewport.
+- `Title` y `Meta` por ruta, con Open Graph (título, descripción, imagen) y `canonical`.
+- Objetivo de Lighthouse: 90+ en Rendimiento, Accesibilidad, Buenas prácticas y SEO.
+
+## Antes de dar algo por terminado, revisar
+1. ¿Se ve bien a 360 px, 768 px y 1280 px?
+2. ¿Funciona en modo claro y oscuro, con contraste suficiente?
+3. ¿Hay algún elemento decorativo que se pueda quitar sin perder información?
+4. ¿Todo el texto visible sale de los archivos de traducción?
+5. ¿Se puede usar todo con teclado, con el foco visible?
+
+## Evitar
+- Gradientes decorativos, formas flotantes, partículas, efectos de cristal.
+- Cuadrículas de tarjetas idénticas con sombra suave en todo.
+- Etiquetas en mayúsculas tracked-out sobre cada título; numeración 01/02/03 sin secuencia real.
+- Barras de porcentaje para habilidades.
+- Animaciones de entrada en cada sección y hover en cada elemento.
+- Plantillas copiadas sin personalizar.
