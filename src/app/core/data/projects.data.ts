@@ -33,41 +33,45 @@ export const PROJECTS: readonly Project[] = [
     slug: 'omnira',
     title: 'Omnira',
     summary: {
-      es: 'Inventario automático para que una mype controle su stock.',
-      en: 'Automatic inventory so a small business can track its stock.',
+      es: 'Sistema de gestión de proyectos, tareas y recursos para empresas.',
+      en: 'Project management system for businesses.',
     },
     description: {
       es: {
-        problem: 'Una mype pierde el control del stock cuando el inventario se lleva a mano.',
+        problem: 'Gestionar proyectos, tareas y recursos en sistemas separados dificulta mantener la información organizada y actualizada.',
         solution:
-          'Omnira propone una interfaz web y una API que consultan el stock. La arquitectura del taller usa React, Spring Boot, MySQL y Python.',
+          'Omnira permite consultar y administrar proyectos, tareas y recursos. Incluye autenticación y protección de rutas.',
       },
       en: {
-        problem: 'A small business loses track of stock when inventory is kept by hand.',
+        problem: 'Managing projects, tasks and resources in separate systems makes it harder to keep information organized and up to date.',
         solution:
-          'Omnira proposes a web interface and an API that query the stock. The workshop architecture uses React, Spring Boot, MySQL, and Python.',
+          'Omnira lets users view and manage projects, tasks and resources. It includes authentication and route protection.',
       },
     },
     role: {
-      es: 'Integrante del equipo en el Taller de Innovación Tecnológica.',
-      en: 'Team member in the Technology Innovation Workshop.',
+      es: 'Desarrollo del sistema de gestión de proyectos, tareas y recursos.',
+      en: 'Development of the project management system for projects, tasks and resources.',
     },
-    stack: ['React', 'JavaScript', 'Spring Boot', 'Java', 'MySQL', 'Python', 'Firebase'],
-    // TODO: capturas WebP 16:10. Ejemplo:
-    // { src: '/images/omnira.webp', width: 1600, height: 1000, alt: { es: '...', en: '...' } }
-    images: [
-      {
-        src: '/images/omnira.webp',
-        width: 1912,
-        height: 914,
-        alt: {
-          es: 'Captura de la interfaz web de Omnira.',
-          en: 'Screenshot of the Omnira web interface.',
-        },
-      },
+    stack: [
+      'Angular 21',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'RxJS',
+      'ApexCharts',
+      'Lucide Angular',
+      'SweetAlert2',
     ],
-    // TODO: demoUrl: 'https://...',
-    // TODO: repoUrl: 'https://...',
+    images: [{
+      src: '/images/omnira.webp',
+      width: 1912,
+      height: 914,
+      alt: {
+        es: 'Captura de la interfaz web de Omnira.',
+        en: 'Screenshot of the Omnira web interface.',
+      },
+    },],
+    demoUrl: 'https://ventas-frontend-angular.vercel.app',
+    repoUrl: 'https://github.com/Luxzayk/ventas-frontend-angular',
     featured: true,
   },
   {
