@@ -23,6 +23,7 @@
     "@jsverse/transloco": "^8.4.0",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
+    "simple-icons": "^16.39.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {

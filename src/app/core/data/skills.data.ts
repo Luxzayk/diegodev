@@ -1,28 +1,26 @@
-export interface SkillGroup {
-  readonly id: string;
-  readonly titleKey: string;
-  readonly items: readonly string[];
+export const SKILL_GROUP_IDS = ['frontend', 'backend', 'databases', 'tools'] as const;
+
+export type SkillGroupId = (typeof SKILL_GROUP_IDS)[number];
+
+export interface Skill {
+  readonly name: string;
+  readonly icon: string;
+  readonly group: SkillGroupId;
 }
 
-export const SKILL_GROUPS: readonly SkillGroup[] = [
-  {
-    id: 'frontend',
-    titleKey: 'skills.frontend',
-    items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Angular', 'React'],
-  },
-  {
-    id: 'backend',
-    titleKey: 'skills.backend',
-    items: ['Java', 'Spring Boot', 'Python'],
-  },
-  {
-    id: 'databases',
-    titleKey: 'skills.databases',
-    items: ['MySQL', 'Firebase'],
-  },
-  {
-    id: 'tools',
-    titleKey: 'skills.tools',
-    items: ['Git', 'GitHub', 'Figma'],
-  },
+export const SKILLS: readonly Skill[] = [
+  { name: 'Angular', icon: 'angular', group: 'frontend' },
+  { name: 'TypeScript', icon: 'typescript', group: 'frontend' },
+  { name: 'JavaScript', icon: 'javascript', group: 'frontend' },
+  { name: 'HTML', icon: 'html5', group: 'frontend' },
+  { name: 'CSS', icon: 'css', group: 'frontend' },
+  { name: 'Java', icon: 'java', group: 'backend' },
+  { name: 'Spring Boot', icon: 'springboot', group: 'backend' },
+  { name: 'PostgreSQL', icon: 'postgresql', group: 'databases' },
+  { name: 'MySQL', icon: 'mysql', group: 'databases' },
+  { name: 'Git', icon: 'git', group: 'tools' },
+  { name: 'GitHub', icon: 'github', group: 'tools' },
+  { name: 'Vercel', icon: 'vercel', group: 'tools' },
+  { name: 'Render', icon: 'render', group: 'tools' },
+  { name: 'Cursor', icon: 'cursor', group: 'tools' },
 ];

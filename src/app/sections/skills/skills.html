@@ -1,17 +1,22 @@
 <section class="section" id="skills" aria-labelledby="skills-title">
   <div class="container">
     <h2 id="skills-title" class="section__title" appReveal>{{ 'skills.title' | transloco }}</h2>
-    <ul class="skills">
-      @for (group of groups; track group.id; let index = $index) {
-        <li class="skills__group" appReveal [delay]="(index + 1) * 80">
-          <h3 class="skills__name">{{ group.titleKey | transloco }}</h3>
-          <ul class="tags">
-            @for (item of group.items; track item) {
-              <li class="tag">{{ item }}</li>
+    <div class="skills">
+      @for (group of groups; track group.id) {
+        <section class="skills__group" [attr.aria-labelledby]="'skills-' + group.id">
+          <h3 [id]="'skills-' + group.id" class="skills__name" appReveal>
+            {{ group.titleKey | transloco }}
+          </h3>
+          <ul class="skills__list">
+            @for (skill of group.skills; track skill.name; let index = $index) {
+              <li class="skill" appReveal [delay]="(index + 1) * 70">
+                <app-tech-icon [name]="skill.icon" />
+                <span class="skill__label">{{ skill.name }}</span>
+              </li>
             }
           </ul>
-        </li>
+        </section>
       }
-    </ul>
+    </div>
   </div>
 </section>

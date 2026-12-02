@@ -86,7 +86,29 @@
     "summary": "If you have a project in mind, write to me.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "cv": "Download CV"
+    "cv": "Download CV",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "name@domain.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "What it is about",
+    "message": "Message",
+    "messagePlaceholder": "Tell me about the project",
+    "honeypot": "Website",
+    "submit": "Send message",
+    "sending": "Sending message",
+    "success": "Message sent. I will reply soon.",
+    "error": "I could not send the message.",
+    "retry": "Try again",
+    "writeEmail": "Email me instead",
+    "errors": {
+      "name": "Enter your name.",
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "That email is not valid. Use the format name@domain.com.",
+      "messageRequired": "Write a message.",
+      "messageMin": "The message must be at least 10 characters."
+    }
   },
   "footer": {
     "note": "Diego's portfolio."

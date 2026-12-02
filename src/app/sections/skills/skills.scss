@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as bp;
+
 :host {
   display: block;
 }
@@ -5,15 +7,57 @@
 .skills {
   display: grid;
   gap: var(--space-6);
-  margin: var(--space-6) 0 0;
-  padding: 0;
-  list-style: none;
+  margin-top: var(--space-6);
 }
 
 .skills__name {
   font-size: var(--font-size-lg);
 }
 
-.skills__group .tags {
-  margin-top: var(--space-3);
+.skills__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration) var(--ease-out);
+}
+
+.skill:hover,
+.skill:focus-visible {
+  border-color: var(--accent-strong);
+}
+
+.skill:hover app-tech-icon,
+.skill:focus-visible app-tech-icon {
+  color: var(--ink);
+}
+
+.skill__label {
+  color: var(--ink);
+  font-size: var(--font-size-sm);
+  line-height: var(--leading-heading);
+}
+
+@media (min-width: bp.$breakpoint-sm) {
+  .skills__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: bp.$breakpoint-md) {
+  .skills__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

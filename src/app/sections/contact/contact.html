@@ -1,22 +1,142 @@
 <section class="section" id="contact" aria-labelledby="contact-title">
   <div class="container">
-    <h2 id="contact-title" class="section__title" appReveal>{{ 'contact.title' | transloco }}</h2>
-    <p class="section__summary" appReveal [delay]="80">{{ 'contact.summary' | transloco }}</p>
-    <ul class="contact__list" appReveal [delay]="160">
-      <li>
-        <a [href]="'mailto:' + email">{{ email }}</a>
-      </li>
-      @if (linkedin) {
-        <li>
-          <a [href]="linkedin" target="_blank" rel="noopener noreferrer">{{ 'contact.linkedin' | transloco }}</a>
-        </li>
-      }
-      <li>
-        <a [href]="github" target="_blank" rel="noopener noreferrer">{{ 'contact.github' | transloco }}</a>
-      </li>
-    </ul>
-    <div appReveal [delay]="240">
-      <a class="button button--primary" [href]="cvHref()" download>{{ 'contact.cv' | transloco }}</a>
+    <div class="contact">
+      <div class="contact__intro" appReveal>
+        <h2 id="contact-title" class="section__title">{{ 'contact.title' | transloco }}</h2>
+        <p class="section__summary">{{ 'contact.summary' | transloco }}</p>
+        <ul class="contact__list">
+          <li>
+            <a [href]="'mailto:' + email">{{ email }}</a>
+          </li>
+          @if (linkedin) {
+            <li>
+              <a [href]="linkedin" target="_blank" rel="noopener noreferrer">{{
+                'contact.linkedin' | transloco
+              }}</a>
+            </li>
+          }
+          <li>
+            <a [href]="github" target="_blank" rel="noopener noreferrer">{{
+              'contact.github' | transloco
+            }}</a>
+          </li>
+        </ul>
+        <a class="button button--secondary" [href]="cvHref()" download>{{
+          'contact.cv' | transloco
+        }}</a>
+      </div>
+
+      <form
+        class="contact__form"
+        appReveal
+        [delay]="80"
+        [formGroup]="form"
+        (ngSubmit)="send()"
+        novalidate
+        [attr.aria-busy]="status() === 'sending'"
+      >
+        <div class="contact__trap" aria-hidden="true">
+          <label for="contact-botcheck">{{ 'contact.honeypot' | transloco }}</label>
+          <input
+            id="contact-botcheck"
+            type="text"
+            formControlName="botcheck"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-name">{{ 'contact.name' | transloco }}</label>
+          <input
+            id="contact-name"
+            class="field__control"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            [placeholder]="'contact.namePlaceholder' | transloco"
+            [attr.aria-invalid]="invalid('name')"
+            [attr.aria-describedby]="invalid('name') ? 'contact-name-error' : null"
+          />
+          @if (invalid('name')) {
+            <p id="contact-name-error" class="field__error">{{ nameError() | transloco }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-email">{{ 'contact.email' | transloco }}</label>
+          <input
+            id="contact-email"
+            class="field__control"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            [placeholder]="'contact.emailPlaceholder' | transloco"
+            [attr.aria-invalid]="invalid('email')"
+            [attr.aria-describedby]="invalid('email') ? 'contact-email-error' : null"
+          />
+          @if (invalid('email')) {
+            <p id="contact-email-error" class="field__error">{{ emailError() | transloco }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-subject">{{
+            'contact.subject' | transloco
+          }}</label>
+          <input
+            id="contact-subject"
+            class="field__control"
+            type="text"
+            formControlName="subject"
+            autocomplete="off"
+            [placeholder]="'contact.subjectPlaceholder' | transloco"
+          />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-message">{{
+            'contact.message' | transloco
+          }}</label>
+          <textarea
+            id="contact-message"
+            class="field__control field__control--message"
+            formControlName="message"
+            rows="5"
+            [placeholder]="'contact.messagePlaceholder' | transloco"
+            [attr.aria-invalid]="invalid('message')"
+            [attr.aria-describedby]="invalid('message') ? 'contact-message-error' : null"
+          ></textarea>
+          @if (invalid('message')) {
+            <p id="contact-message-error" class="field__error">{{ messageError() | transloco }}</p>
+          }
+        </div>
+
+        <button
+          class="button button--primary contact__submit"
+          type="submit"
+          [disabled]="status() === 'sending'"
+        >
+          {{ (status() === 'sending' ? 'contact.sending' : 'contact.submit') | transloco }}
+        </button>
+
+        @if (status() === 'success') {
+          <p class="form__banner" role="status">{{ 'contact.success' | transloco }}</p>
+        }
+        @if (status() === 'error') {
+          <div class="form__banner form__banner--error" role="alert">
+            <p>{{ 'contact.error' | transloco }}</p>
+            <div class="form__actions">
+              <button class="form__retry" type="button" (click)="send()">
+                {{ 'contact.retry' | transloco }}
+              </button>
+              <a [href]="'mailto:' + email">{{ 'contact.writeEmail' | transloco }}</a>
+            </div>
+          </div>
+        }
+      </form>
     </div>
   </div>
 </section>

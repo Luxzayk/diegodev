@@ -86,7 +86,29 @@
     "summary": "Si tienes un proyecto en mente, escríbeme.",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "cv": "Descargar CV"
+    "cv": "Descargar CV",
+    "name": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "email": "Correo",
+    "emailPlaceholder": "nombre@dominio.com",
+    "subject": "Asunto",
+    "subjectPlaceholder": "De qué se trata",
+    "message": "Mensaje",
+    "messagePlaceholder": "Cuéntame el proyecto",
+    "honeypot": "Sitio web",
+    "submit": "Enviar mensaje",
+    "sending": "Enviando mensaje",
+    "success": "Mensaje enviado. Te respondo pronto.",
+    "error": "No pude enviar el mensaje.",
+    "retry": "Reintentar",
+    "writeEmail": "Escríbeme por correo",
+    "errors": {
+      "name": "Escribe tu nombre.",
+      "emailRequired": "Escribe tu correo.",
+      "emailInvalid": "Ese correo no es válido. Usa el formato nombre@dominio.com.",
+      "messageRequired": "Escribe un mensaje.",
+      "messageMin": "El mensaje debe tener al menos 10 caracteres."
+    }
   },
   "footer": {
     "note": "Portfolio de Diego."
