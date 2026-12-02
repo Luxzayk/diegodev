@@ -29,6 +29,7 @@ export const SKILLS: readonly Skill[] = [
   { name: 'GitHub', icon: 'github', group: 'cloud', featured: false },
   { name: 'Vercel', icon: 'vercel', group: 'cloud', featured: false },
   { name: 'Render', icon: 'render', group: 'cloud', featured: false },
+  { name: 'Supabase', icon: 'supabase', group: 'cloud', featured: false },
   { name: 'Cursor', icon: 'cursor', group: 'ai', featured: false },
   { name: 'Claude', icon: 'claude', group: 'ai', featured: false },
   { name: 'Codex', icon: 'codex', group: 'ai', featured: false },

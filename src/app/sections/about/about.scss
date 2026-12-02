@@ -25,6 +25,11 @@
   border-radius: var(--radius-md);
 }
 
+.about__copy p {
+  max-width: var(--measure);
+  color: var(--ink);
+}
+
 .about__copy p + p {
   margin-top: var(--space-4);
 }

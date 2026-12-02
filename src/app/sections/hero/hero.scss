@@ -71,10 +71,17 @@
   font-size: clamp(2.75rem, 4.2vw, 3.25rem);
 }
 
-.hero__support {
-  margin-top: var(--space-5);
+.hero__role {
+  margin-top: var(--space-4);
+  max-width: 60ch;
   color: var(--ink-muted);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
+  line-height: var(--leading-heading);
+}
+
+.hero__summary {
+  max-width: 60ch;
+  margin-top: var(--space-4);
 }
 
 .hero__actions {

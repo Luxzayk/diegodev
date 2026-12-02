@@ -1,5 +1,5 @@
 @if (path(); as d) {
-  <svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <svg class="tech-icon" [attr.viewBox]="viewBox()" aria-hidden="true" focusable="false">
     <path [attr.d]="d" fill="currentColor" />
   </svg>
 } @else if (mark(); as letters) {

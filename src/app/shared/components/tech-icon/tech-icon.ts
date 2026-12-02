@@ -14,6 +14,7 @@ import {
   siReact,
   siRender,
   siSpringboot,
+  siSupabase,
   siTailwindcss,
   siTypescript,
   siVercel,
@@ -36,6 +37,7 @@ const ICONS: Readonly<Record<string, string>> = {
   tailwindcss: siTailwindcss.path,
   java: JAVA_PATH,
   springboot: siSpringboot.path,
+  supabase: siSupabase.path,
   postgresql: siPostgresql.path,
   mysql: siMysql.path,
   docker: siDocker.path,
@@ -45,6 +47,16 @@ const ICONS: Readonly<Record<string, string>> = {
   render: siRender.path,
   cursor: siCursor.path,
   claude: siClaude.path,
+};
+
+/**
+ * Java y MySQL no llenan el recuadro 24: el trazo de Java mide ~13 y el
+ * delfín de MySQL es más ancho que alto. El viewBox se recorta a un cuadrado
+ * sobre el dibujo para que, a 20px, pesen igual que el resto.
+ */
+const VIEWBOX: Readonly<Record<string, string>> = {
+  java: '5.8 4.75 14 14',
+  mysql: '3.85 3.9 16.3 16.3',
 };
 
 const MARKS: Readonly<Record<string, string>> = {
@@ -69,5 +81,6 @@ export class TechIcon {
   readonly name = input.required<string>();
 
   protected readonly path = computed(() => ICONS[this.name()] ?? '');
+  protected readonly viewBox = computed(() => VIEWBOX[this.name()] ?? '0 0 24 24');
   protected readonly mark = computed(() => (this.path() ? '' : (MARKS[this.name()] ?? '')));
 }

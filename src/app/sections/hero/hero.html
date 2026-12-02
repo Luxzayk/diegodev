@@ -9,8 +9,9 @@
         {{ 'hero.available' | transloco }}
       </p>
       <h1 id="hero-title" class="hero__title" appReveal [delay]="80">{{ 'hero.title' | transloco }}</h1>
-      <p class="hero__support" appReveal [delay]="160">{{ 'hero.support' | transloco }}</p>
-      <div class="hero__actions" appReveal [delay]="240">
+      <p class="hero__role" appReveal [delay]="160">{{ 'hero.role' | transloco }}</p>
+      <p class="hero__summary" appReveal [delay]="240">{{ 'hero.summary' | transloco }}</p>
+      <div class="hero__actions" appReveal [delay]="320">
         <a class="button button--primary" routerLink="/" fragment="projects">
           {{ 'hero.projects' | transloco }}
         </a>

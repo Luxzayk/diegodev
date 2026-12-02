@@ -16,6 +16,7 @@
       <h2 id="about-title" class="section__title">{{ 'about.title' | transloco }}</h2>
       <p>{{ 'about.paragraph1' | transloco }}</p>
       <p>{{ 'about.paragraph2' | transloco }}</p>
+      <p>{{ 'about.paragraph3' | transloco }}</p>
       <ul class="about__stats" #statList>
         @for (stat of stats; track stat.id) {
           <li [attr.aria-label]="stat.value + ' ' + (stat.labelKey | transloco)">

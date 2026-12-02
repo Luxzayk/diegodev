@@ -27,8 +27,9 @@
   },
   "hero": {
     "available": "Available for internships",
-    "title": "Diego, full stack developer.",
-    "support": "I design and build web applications, from the interface to the API.",
+    "title": "Hi, I'm Diego Valladares.",
+    "role": "Full Stack developer focused on building web solutions.",
+    "summary": "I build web applications that connect interfaces, business logic and databases. I work with Java, Spring Boot, Angular and SQL, and I'm exploring Cloud technologies.",
     "projects": "View projects",
     "contact": "Contact"
   },
@@ -38,8 +39,9 @@
   "about": {
     "title": "About",
     "photoAlt": "Portrait of Diego.",
-    "paragraph1": "I take care of the whole product: the interface, the logic, and deployment.",
-    "paragraph2": "Each project on this page explains the problem it solves and what it is built with.",
+    "paragraph1": "I'm a Computer Engineering student and a Full Stack developer in training. I like designing and building web applications that solve real problems.",
+    "paragraph2": "My foundation is backend development with Java and Spring Boot, frontend with Angular, and SQL databases. I've deployed applications on Vercel, Render and Supabase, and I've tried other stacks in my projects, such as React and Phaser.",
+    "paragraph3": "I use AI tools to support development and problem solving, always reviewing and understanding the code they generate. I'm now looking for an internship where I can keep learning and contribute to a development team.",
     "stats": {
       "projects": "projects",
       "technologies": "core technologies",

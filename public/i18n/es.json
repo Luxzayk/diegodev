@@ -27,8 +27,9 @@
   },
   "hero": {
     "available": "Disponible para prácticas",
-    "title": "Diego, desarrollador full stack.",
-    "support": "Diseño y construyo aplicaciones web, de la interfaz a la API.",
+    "title": "Hola, soy Diego Valladares.",
+    "role": "Desarrollador Full Stack enfocado en crear soluciones web.",
+    "summary": "Integro interfaces, lógica de negocio y bases de datos en aplicaciones web completas. Trabajo con Java, Spring Boot, Angular y SQL, y estoy explorando tecnologías Cloud.",
     "projects": "Ver proyectos",
     "contact": "Contactar"
   },
@@ -38,8 +39,9 @@
   "about": {
     "title": "Sobre mí",
     "photoAlt": "Retrato de Diego.",
-    "paragraph1": "Me ocupo del producto completo: la interfaz, la lógica y el despliegue.",
-    "paragraph2": "Cada proyecto de esta página explica qué problema resuelve y con qué está hecho.",
+    "paragraph1": "Soy estudiante de Ingeniería Informática y desarrollador Full Stack en formación. Me interesa diseñar y construir aplicaciones web que resuelvan problemas reales.",
+    "paragraph2": "Mi base está en el backend con Java y Spring Boot, el frontend con Angular y las bases de datos SQL. He desplegado aplicaciones en Vercel, Render y Supabase, y he probado otros stacks en mis proyectos, como React y Phaser.",
+    "paragraph3": "Uso herramientas de inteligencia artificial como apoyo para desarrollar y resolver problemas, revisando y entendiendo el código que generan. Ahora busco unas prácticas donde seguir aprendiendo y aportar en un equipo de desarrollo.",
     "stats": {
       "projects": "proyectos",
       "technologies": "tecnologías principales",
