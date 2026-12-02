@@ -1,8 +1,8 @@
 :host {
   display: inline-flex;
   flex: none;
-  width: var(--space-5);
-  height: var(--space-5);
+  width: var(--tech-icon-size, var(--space-5));
+  height: var(--tech-icon-size, var(--space-5));
   color: var(--ink-muted);
   transition: color var(--duration) var(--ease-out);
 }
@@ -15,4 +15,9 @@
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
+}
+
+.tech-icon text {
+  font-family: var(--font-family);
 }

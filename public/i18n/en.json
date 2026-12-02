@@ -42,7 +42,7 @@
     "paragraph2": "Each project on this page explains the problem it solves and what it is built with.",
     "stats": {
       "projects": "projects",
-      "technologies": "technologies",
+      "technologies": "core technologies",
       "since": "degree started"
     }
   },
@@ -65,7 +65,9 @@
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Databases",
-    "tools": "Tools"
+    "cloud": "Cloud and DevOps",
+    "ai": "AI-assisted development",
+    "learning": "Learning"
   },
   "contact": {
     "title": "Contact",

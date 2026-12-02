@@ -7,17 +7,18 @@ import {
   inject,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { TECHNOLOGIES } from '../../core/data/tech.data';
+import { FEATURED_SKILLS } from '../../core/data/skills.data';
+import { TechIcon } from '../../shared/components/tech-icon/tech-icon';
 
 @Component({
   selector: 'app-marquee',
-  imports: [TranslocoPipe],
+  imports: [TechIcon, TranslocoPipe],
   templateUrl: './marquee.html',
   styleUrl: './marquee.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Marquee {
-  readonly technologies = TECHNOLOGIES;
+  readonly technologies = FEATURED_SKILLS;
 
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);

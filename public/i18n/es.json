@@ -42,7 +42,7 @@
     "paragraph2": "Cada proyecto de esta página explica qué problema resuelve y con qué está hecho.",
     "stats": {
       "projects": "proyectos",
-      "technologies": "tecnologías",
+      "technologies": "tecnologías principales",
       "since": "inicio de carrera"
     }
   },
@@ -65,7 +65,9 @@
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Bases de datos",
-    "tools": "Herramientas"
+    "cloud": "Cloud y DevOps",
+    "ai": "Desarrollo con IA",
+    "learning": "Aprendiendo"
   },
   "contact": {
     "title": "Contacto",

@@ -2,4 +2,10 @@
   <svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path [attr.d]="d" fill="currentColor" />
   </svg>
+} @else if (mark(); as letters) {
+  <svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">
+      {{ letters }}
+    </text>
+  </svg>
 }

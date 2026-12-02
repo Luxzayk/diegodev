@@ -11,7 +11,12 @@
             @for (skill of group.skills; track skill.name; let index = $index) {
               <li class="skill" appReveal [delay]="(index + 1) * 70">
                 <app-tech-icon [name]="skill.icon" />
-                <span class="skill__label">{{ skill.name }}</span>
+                <span class="skill__text">
+                  <span class="skill__label">{{ skill.name }}</span>
+                  @if (skill.learning) {
+                    <span class="skill__status">{{ 'skills.learning' | transloco }}</span>
+                  }
+                </span>
               </li>
             }
           </ul>

@@ -57,11 +57,11 @@ export const PROJECTS: readonly Project[] = [
     stack: [
       'Angular 21',
       'TypeScript',
-      'Tailwind CSS 4',
-      'RxJS',
-      'ApexCharts',
-      'Lucide Angular',
-      'SweetAlert2',
+      'Cloudinary',
+      'PostgreSQL',
+      'Spring Boot',
+      'Supabase',
+      'Spring Security',
     ],
     images: [{
       src: '/images/omnira.webp',
