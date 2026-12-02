@@ -14,12 +14,38 @@
   min-width: 0;
 }
 
-.contact__list {
-  display: grid;
+.contact__links {
+  display: flex;
   gap: var(--space-3);
   margin: var(--space-5) 0 0;
   padding: 0;
   list-style: none;
+}
+
+.contact__icon,
+.contact__icon:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.contact__icon:hover,
+.contact__icon:hover:visited,
+.contact__icon:focus-visible {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact__icon svg {
+  width: var(--space-5);
+  height: var(--space-5);
 }
 
 .contact__form {

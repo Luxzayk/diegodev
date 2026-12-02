@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -11,16 +12,19 @@ import {
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { PROJECTS } from '../../core/data/projects.data';
+import { LanguageService } from '../../core/services/language.service';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-hero',
-  imports: [RevealDirective, RouterLink, TranslocoPipe],
+  imports: [NgOptimizedImage, RevealDirective, RouterLink, TranslocoPipe],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {
+  protected readonly language = inject(LanguageService);
+
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly zone = inject(NgZone);
   private readonly destroyRef = inject(DestroyRef);

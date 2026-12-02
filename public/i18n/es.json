@@ -16,7 +16,6 @@
     "about": "Sobre mí",
     "projects": "Proyectos",
     "skills": "Habilidades",
-    "experience": "Experiencia",
     "contact": "Contacto",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
@@ -68,25 +67,11 @@
     "databases": "Bases de datos",
     "tools": "Herramientas"
   },
-  "experience": {
-    "title": "Experiencia",
-    "study": {
-      "title": "Ingeniería informática",
-      "meta": "Universidad Nacional José Faustino Sánchez Carrión, Huacho. 2024 — actualidad.",
-      "detail": "Estudiante de la Facultad de Ingeniería Industrial, Sistemas e Informática."
-    },
-    "omnira": {
-      "title": "Omnira",
-      "meta": "Taller de Innovación Tecnológica. 2026.",
-      "detail": "Proyecto grupal para que una mype controle el stock sin llevar el inventario a mano. La arquitectura plantea React, Spring Boot, MySQL y Python."
-    }
-  },
   "contact": {
     "title": "Contacto",
     "summary": "Si tienes un proyecto en mente, escríbeme.",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "cv": "Descargar CV",
+    "linkedin": "Perfil de Diego en LinkedIn",
+    "github": "Perfil de Diego en GitHub",
     "name": "Nombre",
     "namePlaceholder": "Tu nombre",
     "email": "Correo",
@@ -111,7 +96,7 @@
     }
   },
   "footer": {
-    "note": "Portfolio de Diego."
+    "top": "Volver arriba"
   },
   "notFound": {
     "title": "Página no encontrada",

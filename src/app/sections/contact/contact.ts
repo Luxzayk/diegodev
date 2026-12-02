@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   DestroyRef,
   ElementRef,
   inject,
@@ -11,8 +10,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CONTACT } from '../../core/data/contact.data';
-import { LanguageService } from '../../core/services/language.service';
 import { ContactService } from '../../core/services/contact.service';
+import { GITHUB_PATH, LINKEDIN_PATH } from '../../shared/icons/brand-icons';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 type ContactStatus = 'idle' | 'sending' | 'success' | 'error';
@@ -30,14 +29,14 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export class Contact {
   private readonly formBuilder = inject(FormBuilder);
   private readonly contact = inject(ContactService);
-  private readonly language = inject(LanguageService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject(ElementRef<HTMLElement>);
 
   protected readonly email = CONTACT.email;
   protected readonly github = CONTACT.github;
   protected readonly linkedin = CONTACT.linkedin;
-  protected readonly cvHref = computed(() => CONTACT.cv[this.language.lang()]);
+  protected readonly githubPath = GITHUB_PATH;
+  protected readonly linkedinPath = LINKEDIN_PATH;
   protected readonly status = signal<ContactStatus>('idle');
   private readonly submitted = signal(false);
 

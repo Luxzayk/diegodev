@@ -32,33 +32,43 @@
                   <a [routerLink]="['/projects', project.slug]">{{ project.title }}</a>
                 </h3>
                 <p class="project__summary">{{ project.summary[language.lang()] }}</p>
-                @if (project.stack.length > 0) {
+                @if (tags(project).length > 0) {
                   <ul class="tags">
-                    @for (tool of project.stack; track tool) {
+                    @for (tool of tags(project); track tool) {
                       <li class="tag">{{ tool }}</li>
                     }
                   </ul>
                 }
                 <div class="project__links">
-                  <a class="project__link" [routerLink]="['/projects', project.slug]">
-                    <span class="project__link-label">{{ 'projects.view' | transloco }}</span>
-                    <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </a>
+                  <a class="project__view" [routerLink]="['/projects', project.slug]">{{
+                    'projects.view' | transloco
+                  }}</a>
                   @if (project.demoUrl) {
-                    <a class="project__link" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
-                      <span class="project__link-label">{{ 'projects.demo' | transloco }}</span>
-                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M3 8h10M9 4l4 4-4 4" />
+                    <a
+                      class="project__icon"
+                      [href]="project.demoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="'projects.demo' | transloco"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path
+                          fill="currentColor"
+                          d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8h14V7H5zm3 11h8v1.5H8V18z"
+                        />
                       </svg>
                     </a>
                   }
                   @if (project.repoUrl) {
-                    <a class="project__link" [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
-                      <span class="project__link-label">{{ 'projects.code' | transloco }}</span>
-                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M3 8h10M9 4l4 4-4 4" />
+                    <a
+                      class="project__icon"
+                      [href]="project.repoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="'projects.code' | transloco"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" [attr.d]="githubPath" />
                       </svg>
                     </a>
                   }
@@ -96,33 +106,43 @@
                   <a [routerLink]="['/projects', project.slug]">{{ project.title }}</a>
                 </h3>
                 <p class="project__summary">{{ project.summary[language.lang()] }}</p>
-                @if (project.stack.length > 0) {
+                @if (tags(project).length > 0) {
                   <ul class="tags">
-                    @for (tool of project.stack; track tool) {
+                    @for (tool of tags(project); track tool) {
                       <li class="tag">{{ tool }}</li>
                     }
                   </ul>
                 }
                 <div class="project__links">
-                  <a class="project__link" [routerLink]="['/projects', project.slug]">
-                    <span class="project__link-label">{{ 'projects.view' | transloco }}</span>
-                    <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </a>
+                  <a class="project__view" [routerLink]="['/projects', project.slug]">{{
+                    'projects.view' | transloco
+                  }}</a>
                   @if (project.demoUrl) {
-                    <a class="project__link" [href]="project.demoUrl" target="_blank" rel="noopener noreferrer">
-                      <span class="project__link-label">{{ 'projects.demo' | transloco }}</span>
-                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M3 8h10M9 4l4 4-4 4" />
+                    <a
+                      class="project__icon"
+                      [href]="project.demoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="'projects.demo' | transloco"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path
+                          fill="currentColor"
+                          d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8h14V7H5zm3 11h8v1.5H8V18z"
+                        />
                       </svg>
                     </a>
                   }
                   @if (project.repoUrl) {
-                    <a class="project__link" [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
-                      <span class="project__link-label">{{ 'projects.code' | transloco }}</span>
-                      <svg class="project__arrow" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M3 8h10M9 4l4 4-4 4" />
+                    <a
+                      class="project__icon"
+                      [href]="project.repoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="'projects.code' | transloco"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" [attr.d]="githubPath" />
                       </svg>
                     </a>
                   }

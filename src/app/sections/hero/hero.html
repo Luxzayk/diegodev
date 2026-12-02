@@ -20,9 +20,19 @@
       </div>
     </div>
     <div class="hero__stack" appReveal [delay]="160">
-      @for (card of cards; track card.slug) {
+      @for (card of cards; track card.slug; let first = $first) {
         <a class="hero__card" [routerLink]="['/projects', card.slug]">
-          <span class="hero__shot" aria-hidden="true"></span>
+          <span class="hero__shot">
+            @if (card.images[0]; as image) {
+              <img
+                [ngSrc]="image.src"
+                fill
+                [priority]="first"
+                sizes="(min-width: 960px) 20rem, 72vw"
+                [alt]="image.alt[language.lang()]"
+              />
+            }
+          </span>
           <span class="hero__name">{{ card.title }}</span>
         </a>
       }

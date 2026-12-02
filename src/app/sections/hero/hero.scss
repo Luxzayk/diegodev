@@ -67,6 +67,10 @@
   animation: hero-pulse 2.4s var(--ease-out) infinite;
 }
 
+.hero__title {
+  font-size: clamp(2.75rem, 4.2vw, 3.25rem);
+}
+
 .hero__support {
   margin-top: var(--space-5);
   color: var(--ink-muted);
@@ -136,8 +140,25 @@
 }
 
 .hero__shot {
+  position: relative;
   flex: 1;
+  min-height: 0;
   background: color-mix(in srgb, var(--line) 35%, var(--surface));
+}
+
+.hero__shot img {
+  object-fit: cover;
+  object-position: top;
+}
+
+:host-context([data-theme='dark']) .hero__card {
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :host-context(:root:not([data-theme='light'])) .hero__card {
+    box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+  }
 }
 
 .hero__name {

@@ -34,6 +34,13 @@ export class SeoService {
     this.upsert({ property: 'og:type', content: page.type ?? 'website' }, 'property="og:type"');
     this.upsert({ property: 'og:url', content: url }, 'property="og:url"');
     this.upsert({ property: 'og:image', content: image }, 'property="og:image"');
+    this.upsert({ property: 'og:image:width', content: '1200' }, 'property="og:image:width"');
+    this.upsert({ property: 'og:image:height', content: '630' }, 'property="og:image:height"');
+    this.upsert({ property: 'og:image:alt', content: page.title }, 'property="og:image:alt"');
+    this.upsert({ name: 'twitter:card', content: 'summary_large_image' }, 'name="twitter:card"');
+    this.upsert({ name: 'twitter:title', content: page.title }, 'name="twitter:title"');
+    this.upsert({ name: 'twitter:description', content: page.description }, 'name="twitter:description"');
+    this.upsert({ name: 'twitter:image', content: image }, 'name="twitter:image"');
     this.upsert({ property: 'og:locale', content: lang === 'es' ? 'es_PE' : 'en_US' }, 'property="og:locale"');
     this.setCanonical(url);
   }

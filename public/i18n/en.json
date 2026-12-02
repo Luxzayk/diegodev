@@ -16,7 +16,6 @@
     "about": "About",
     "projects": "Projects",
     "skills": "Skills",
-    "experience": "Experience",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -68,25 +67,11 @@
     "databases": "Databases",
     "tools": "Tools"
   },
-  "experience": {
-    "title": "Experience",
-    "study": {
-      "title": "Computer engineering",
-      "meta": "José Faustino Sánchez Carrión National University, Huacho. 2024 — present.",
-      "detail": "Student at the Faculty of Industrial, Systems, and Computer Engineering."
-    },
-    "omnira": {
-      "title": "Omnira",
-      "meta": "Technology Innovation Workshop. 2026.",
-      "detail": "Group project so a small business can track stock without keeping inventory by hand. The architecture uses React, Spring Boot, MySQL, and Python."
-    }
-  },
   "contact": {
     "title": "Contact",
     "summary": "If you have a project in mind, write to me.",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "cv": "Download CV",
+    "linkedin": "Diego's LinkedIn profile",
+    "github": "Diego's GitHub profile",
     "name": "Name",
     "namePlaceholder": "Your name",
     "email": "Email",
@@ -111,7 +96,7 @@
     }
   },
   "footer": {
-    "note": "Diego's portfolio."
+    "top": "Back to top"
   },
   "notFound": {
     "title": "Page not found",

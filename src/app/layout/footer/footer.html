@@ -1,5 +1,34 @@
 <footer class="footer">
-  <div class="container">
-    <p>{{ 'footer.note' | transloco }}</p>
+  <div class="container footer__bar">
+    <p class="footer__copy">© {{ year }} {{ 'header.name' | transloco }}</p>
+    <ul class="footer__social">
+      <li>
+        <a
+          class="footer__icon"
+          [href]="github"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'contact.github' | transloco"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" [attr.d]="githubPath" />
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a
+          class="footer__icon"
+          [href]="linkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'contact.linkedin' | transloco"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" fill-rule="evenodd" [attr.d]="linkedinPath" />
+          </svg>
+        </a>
+      </li>
+    </ul>
+    <a class="footer__top" href="#top">{{ 'footer.top' | transloco }}</a>
   </div>
 </footer>

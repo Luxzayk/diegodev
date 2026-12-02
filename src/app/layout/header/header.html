@@ -1,5 +1,5 @@
 <div class="header__progress" #progress aria-hidden="true"></div>
-<header class="header">
+<header class="header" id="top">
   <div class="container header__bar">
     <a class="header__name" routerLink="/" (click)="closeMenu()">{{ 'header.name' | transloco }}</a>
 
@@ -46,8 +46,31 @@
           {{ 'header.langEn' | transloco }}
         </button>
       </div>
-      <button type="button" class="header__tool" (click)="theme.toggle()">
-        {{ (theme.theme() === 'dark' ? 'header.themeToLight' : 'header.themeToDark') | transloco }}
+      <button
+        type="button"
+        class="header__theme"
+        [class.is-sun]="theme.theme() === 'dark'"
+        [attr.aria-pressed]="theme.theme() === 'dark'"
+        [attr.aria-label]="
+          (theme.theme() === 'dark' ? 'header.themeToLight' : 'header.themeToDark') | transloco
+        "
+        (click)="theme.toggle()"
+      >
+        <span class="header__theme-icon" aria-hidden="true">
+          <svg class="header__icon header__icon--sun" viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="currentColor" />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"
+            />
+          </svg>
+          <svg class="header__icon header__icon--moon" viewBox="0 0 24 24" focusable="false">
+            <path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </span>
       </button>
       <button
         type="button"

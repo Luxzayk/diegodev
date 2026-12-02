@@ -4,26 +4,34 @@
       <div class="contact__intro" appReveal>
         <h2 id="contact-title" class="section__title">{{ 'contact.title' | transloco }}</h2>
         <p class="section__summary">{{ 'contact.summary' | transloco }}</p>
-        <ul class="contact__list">
+        <ul class="contact__links">
           <li>
-            <a [href]="'mailto:' + email">{{ email }}</a>
+            <a
+              class="contact__icon"
+              [href]="github"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'contact.github' | transloco"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" [attr.d]="githubPath" />
+              </svg>
+            </a>
           </li>
-          @if (linkedin) {
-            <li>
-              <a [href]="linkedin" target="_blank" rel="noopener noreferrer">{{
-                'contact.linkedin' | transloco
-              }}</a>
-            </li>
-          }
           <li>
-            <a [href]="github" target="_blank" rel="noopener noreferrer">{{
-              'contact.github' | transloco
-            }}</a>
+            <a
+              class="contact__icon"
+              [href]="linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'contact.linkedin' | transloco"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" fill-rule="evenodd" [attr.d]="linkedinPath" />
+              </svg>
+            </a>
           </li>
         </ul>
-        <a class="button button--secondary" [href]="cvHref()" download>{{
-          'contact.cv' | transloco
-        }}</a>
       </div>
 
       <form

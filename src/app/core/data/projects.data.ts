@@ -33,24 +33,26 @@ export const PROJECTS: readonly Project[] = [
     slug: 'omnira',
     title: 'Omnira',
     summary: {
-      es: 'Sistema de gestión de proyectos, tareas y recursos para empresas.',
-      en: 'Project management system for businesses.',
+      es: 'Sistema de gestión de ventas y control de almacén.',
+      en: 'Sales management and warehouse control system.',
     },
     description: {
       es: {
-        problem: 'Gestionar proyectos, tareas y recursos en sistemas separados dificulta mantener la información organizada y actualizada.',
+        problem:
+          'Llevar las ventas y el almacén por separado dificulta mantener el stock y los pedidos al día.',
         solution:
-          'Omnira permite consultar y administrar proyectos, tareas y recursos. Incluye autenticación y protección de rutas.',
+          'Omnira permite consultar y administrar las ventas y el almacén. Incluye autenticación y protección de rutas.',
       },
       en: {
-        problem: 'Managing projects, tasks and resources in separate systems makes it harder to keep information organized and up to date.',
+        problem:
+          'Tracking sales and the warehouse separately makes it harder to keep stock and orders up to date.',
         solution:
-          'Omnira lets users view and manage projects, tasks and resources. It includes authentication and route protection.',
+          'Omnira lets users view and manage sales and the warehouse. It includes authentication and route protection.',
       },
     },
     role: {
-      es: 'Desarrollo del sistema de gestión de proyectos, tareas y recursos.',
-      en: 'Development of the project management system for projects, tasks and resources.',
+      es: 'Desarrollo del sistema de gestión de ventas y control de almacén.',
+      en: 'Development of the sales management and warehouse control system.',
     },
     stack: [
       'Angular 21',
